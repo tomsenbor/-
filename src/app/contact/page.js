@@ -44,13 +44,13 @@ export default function ContactPage() {
     <Section
       eyebrow="Submit"
       title="联系与投稿"
-      description="提交 AI 工具收录、教程选题、视频合作、模板资源或商务合作。请通过页面表单或联系邮箱发送信息。"
+      description="提交内容纠错、AI 工具收录、数据更新建议、教程选题、视频合作、模板资源或商务合作。请通过页面表单或联系邮箱发送信息。"
     >
       <div className="grid gap-6">
         <div className="rounded-lg border border-line bg-white p-6 shadow-soft">
           <h2 className="text-xl font-black text-ink">联系方式</h2>
           <p className="mt-3 text-sm leading-6 text-muted">
-            投稿、工具收录、视频合作、模板资源和商务合作，请发送邮件到：
+            内容纠错、工具收录、数据更新建议、投稿、视频合作、模板资源和商务合作，请发送邮件到：
           </p>
           <a
             href="mailto:luwenjunlumu@outlook.com"

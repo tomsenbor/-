@@ -731,6 +731,7 @@ test('home page uses minimal sections and compact gallery grids', () => {
   const galleries = readFileSync(new URL('../src/components/HomeToolGalleries.tsx', import.meta.url), 'utf8');
   const globalCarousel = readFileSync(new URL('../src/components/GlobalToolsCarousel.tsx', import.meta.url), 'utf8');
   const creativeShowcase = readFileSync(new URL('../src/components/CreativeToolsShowcase.jsx', import.meta.url), 'utf8');
+  const creativeMarqueeStructure = readFileSync(new URL('../src/components/CreativeMarqueeCardShell.mjs', import.meta.url), 'utf8');
   const cards = readFileSync(new URL('../src/components/Cards.jsx', import.meta.url), 'utf8');
   const homeHero = readFileSync(new URL('../src/components/HomeHero.jsx', import.meta.url), 'utf8');
   const header = readFileSync(new URL('../src/components/Header.jsx', import.meta.url), 'utf8');
@@ -835,14 +836,14 @@ test('home page uses minimal sections and compact gallery grids', () => {
   assert.ok(!galleries.includes('createTools.slice(0, 6)'), 'creative tool section should no longer cap itself to six static cards');
   assert.ok(!galleries.includes('createToolBriefs'), 'creative tool section should not keep per-card copy maps inside the section wrapper');
   assert.ok(creativeShowcase.includes("'use client'"), 'CreativeToolsShowcase should run client-side for viewport and fallback state');
-  assert.ok(creativeShowcase.includes('const rowConfigs') && creativeShowcase.includes("direction: 'right'") && creativeShowcase.includes("direction: 'left'"), 'CreativeToolsShowcase should define staggered row directions');
-  assert.ok(creativeShowcase.includes('duration: ') && creativeShowcase.includes('offset: '), 'CreativeToolsShowcase should define different row speeds and offsets');
+  assert.ok(creativeMarqueeStructure.includes('creativeMarqueeRowConfigs') && creativeMarqueeStructure.includes("direction: 'right'") && creativeMarqueeStructure.includes("direction: 'left'"), 'CreativeToolsShowcase should define staggered row directions');
+  assert.ok(creativeMarqueeStructure.includes('duration: ') && creativeMarqueeStructure.includes('offset: '), 'CreativeToolsShowcase should define different row speeds and offsets');
   assert.ok(creativeShowcase.includes('const iconSources') && creativeShowcase.includes("iconType: 'local'"), 'CreativeToolsShowcase should centralize real logo sources with explicit icon types');
   assert.ok(creativeShowcase.includes('/icons/ai-tools/midjourney.svg') && creativeShowcase.includes('/icons/ai-tools/canva-ai.svg') && creativeShowcase.includes('/icons/ai-tools/cursor.svg'), 'CreativeToolsShowcase should use existing local brand SVGs for overseas tools');
   assert.ok(creativeShowcase.includes('/brand-icons/current/jimeng-ai.png') && creativeShowcase.includes('/brand-icons/current/kling-ai.png') && creativeShowcase.includes('/brand-icons/current/tongyi-wanxiang.png') && creativeShowcase.includes('/brand-icons/current/capcut-ai.png'), 'CreativeToolsShowcase should use local brand assets for domestic creative tools');
   assert.ok(!creativeShowcase.includes('localIconSlugs'), 'CreativeToolsShowcase should not decide real icons from a slug-only allowlist');
   assert.ok(creativeShowcase.includes('IntersectionObserver') && creativeShowcase.includes('intersectionRatio > 0.15'), 'CreativeToolsShowcase should start immediately when the section enters the viewport');
-  assert.ok(creativeShowcase.includes('const doubledTools = [...rowTools, ...rowTools]'), 'CreativeToolsShowcase should duplicate each row list for a seamless loop');
+  assert.ok(creativeMarqueeStructure.includes('const doubledTools = [...rowTools, ...rowTools]'), 'CreativeToolsShowcase should duplicate each row list for a seamless loop after mounting');
   assert.ok(creativeShowcase.includes('creative-tools-row') && creativeShowcase.includes('creative-tools-marquee'), 'CreativeToolsShowcase should render marquee row hooks');
   assert.ok(creativeShowcase.includes('<img') && creativeShowcase.includes('src={iconSource.icon}'), 'CreativeToolsShowcase should render local logos as lazy images');
   assert.ok(creativeShowcase.includes('loading="lazy"'), 'CreativeToolsShowcase logos should lazy load');

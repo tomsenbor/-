@@ -1,8 +1,8 @@
 import {
   TOOL_RATING_METHODOLOGY,
-  TOOL_RATING_UPDATED_AT
 } from '../../lib/site-data.mjs';
 import { pageMetadata } from '../../lib/seo.mjs';
+import Link from 'next/link';
 
 export const metadata = pageMetadata({
   title: 'AI工具评测方法',
@@ -18,18 +18,25 @@ const evaluationDimensions = [
   ['实际工作场景', '通过写作、资料整理、搜索、设计、视频、办公和编程等任务观察实际表现。']
 ];
 
+const METHODOLOGY_UPDATED_AT = '2026-08-04';
+
 export default function MethodologyPage() {
   return (
     <div className="static-page static-page-container methodology-page">
       <h1 className="text-4xl font-black text-ink">AI工具评测方法</h1>
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
-        本页公开说明本站如何整理、测试和更新 AI 工具信息。最近更新时间：{TOOL_RATING_UPDATED_AT}。
+        本页公开说明本站如何整理、测试和更新 AI 工具与 AI 模型信息。最近更新时间：{METHODOLOGY_UPDATED_AT}。
       </p>
 
       <div className="prose-lite mt-6 rounded-lg border border-line bg-white p-6 shadow-soft">
         <section>
-          <h2>工具信息来源</h2>
-          <p>优先参考工具官网、官方帮助中心、价格页、更新日志和公开产品说明，并结合实际使用体验进行交叉核验。无法确认的信息使用“未公开”“待核对”或“以官方实际页面为准”。</p>
+          <h2>官方来源优先</h2>
+          <p>工具信息来源优先采用官网、官方帮助中心、价格页、更新日志和公开产品说明；模型信息优先采用官方模型文档、API 文档、价格页、发布公告、弃用公告与技术报告。第三方材料只用于发现核查线索，不替代官方参数来源。</p>
+        </section>
+
+        <section>
+          <h2>AI 工具数据核查</h2>
+          <p>工具条目会核对产品名称、官方入口、核心功能、适用场景、价格状态和使用限制。结构检查用于发现必填字段、站内路由或本地资源缺失；涉及功能、套餐和实际体验的结论仍由编辑依据官方页面和实际使用进行人工核查。</p>
         </section>
 
         <section>
@@ -47,6 +54,32 @@ export default function MethodologyPage() {
         </section>
 
         <section>
+          <h2>自动连通检查与人工核查</h2>
+          <p>自动连通检查用于发现官方来源无法访问、发生重定向、超过建议核查周期或数据结构不完整等问题，不会自动把网页内容写入正式数据。精确参数、价格和生命周期结论需要人工打开官方页面确认后再更新。</p>
+        </section>
+
+        <section>
+          <h2>数据状态说明</h2>
+          <ul>
+            <li><strong>已核实：</strong>字段已有可追溯的官方来源和最近核查日期。</li>
+            <li><strong>部分核实：</strong>模型或工具已有官方来源，但仍有部分易变化字段需要复核。</li>
+            <li><strong>待复核：</strong>已发现可能变化或来源访问异常，尚未完成新的人工确认。</li>
+            <li><strong>官方未公开：</strong>允许的官方来源没有公布该字段，本站不使用推测值补齐。</li>
+            <li><strong>已弃用：</strong>官方已公布弃用、停用或替代安排，并在条目中保留来源说明。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>易变化字段的核查周期</h2>
+          <ul>
+            <li><strong>模型列表、价格与生命周期：</strong>建议至少每 7 天核查一次。</li>
+            <li><strong>上下文与最大输出：</strong>建议至少每 14 天核查一次。</li>
+            <li><strong>知识截止日期与官方基准：</strong>建议至少每 30 天核查一次。</li>
+          </ul>
+          <p>周期是复核提醒，不代表数据会自动改写；官方发布重大变更时会提前核查。</p>
+        </section>
+
+        <section>
           <h2>评分标准</h2>
           <p>{TOOL_RATING_METHODOLOGY}</p>
           <p>评分和推荐指数用于本站场景化选型参考，不代表官方评分、绝对性能排名或所有用户在所有任务中的体验。</p>
@@ -58,10 +91,15 @@ export default function MethodologyPage() {
         </section>
 
         <section id="ai-models">
-          <h2>AI 模型数据来源与核查方法</h2>
-          <p>模型条目与 AI 工具评测分开维护。模型信息优先参考官方模型文档、官方 API 与价格页面、官方发布公告、官方技术报告和可追溯的公开基准测试。</p>
+          <h2>AI 模型数据核查</h2>
+          <p>模型条目与 AI 工具评测分开维护。上下文、最大输出、知识截止、价格、发布时间和生命周期等易变化字段分别记录来源与核查日期；产品已经发布但 API 信息尚未公布时，会明确区分网页可用性与 API 可用性。</p>
           <p>只有来源、测试版本、发布时间和核查日期可追溯时，才展示公开基准数据。没有可靠统一数据时，页面显示“当前暂无可核查的统一数据”，不会生成演示分数或进度条。</p>
-          <p>无法确认的字段统一标记为“未公开”“待核对”或“以官方最新文档为准”；开放权重不自动等同于完全开源。</p>
+          <p>无法确认的字段标记为“待复核”或“官方未公开”；开放权重不自动等同于完全开源。</p>
+        </section>
+
+        <section>
+          <h2>数据纠错与更新</h2>
+          <p>如发现官方链接失效、价格变化、版本状态变化或字段有误，请通过<Link href="/contact">联系与投稿页</Link>提供条目名称、官方来源和建议修改内容。编辑核对后会更新数据及核查日期。</p>
         </section>
       </div>
     </div>

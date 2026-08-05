@@ -40,6 +40,24 @@ test('live pages do not expose prelaunch placeholder copy', () => {
   }
 });
 
+test('public information pages describe the live service and available feedback channels', () => {
+  const privacy = read('src/app/privacy/page.js');
+  const about = read('src/app/about/page.js');
+  const contact = read('src/app/contact/page.js');
+
+  for (const phrase of ['当前收集的信息', '当前不收集的信息', '第三方链接', '更新时间', 'href="/contact"']) {
+    assert.ok(privacy.includes(phrase), `隐私政策缺少正式说明：${phrase}`);
+  }
+
+  for (const phrase of ['AI 工具与 AI 模型', '数据核查原则', '更新机制']) {
+    assert.ok(about.includes(phrase), `关于页缺少正式说明：${phrase}`);
+  }
+
+  for (const phrase of ['内容纠错', '数据更新建议']) {
+    assert.ok(contact.includes(phrase), `联系页缺少可用反馈入口：${phrase}`);
+  }
+});
+
 test('free tool cards disclose verification and official-source details', () => {
   const source = `${read('src/app/free-ai-tools/page.js')}\n${read('src/components/Cards.jsx')}`;
   const requiredCopy = [
@@ -100,6 +118,17 @@ test('home hero uses a Chinese SEO h1 while retaining the English visual title',
 test('methodology page discloses sources, dimensions, updates, scoring, and cooperation', () => {
   const source = `${read('src/app/methodology/page.js')}\n${read('src/lib/site-data.mjs')}`;
   const requiredCopy = [
+    'AI 工具数据核查',
+    'AI 模型数据核查',
+    '官方来源优先',
+    '自动连通检查',
+    '人工核查',
+    '已核实',
+    '待复核',
+    '官方未公开',
+    '价格与生命周期',
+    '上下文与最大输出',
+    '2026-08-04',
     '工具信息来源',
     '测试维度',
     '功能能力',
@@ -110,6 +139,8 @@ test('methodology page discloses sources, dimensions, updates, scoring, and coop
     '更新频率',
     '评分标准',
     '商业合作说明',
+    'id="ai-models"',
+    'href="/contact"',
     "'/methodology'"
   ];
 

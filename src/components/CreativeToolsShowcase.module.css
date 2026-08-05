@@ -1,0 +1,14 @@
+.rowSlot {
+  min-height: 238px;
+}
+
+.decorativeCard {
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .rowSlot {
+    min-height: 232px;
+  }
+}
