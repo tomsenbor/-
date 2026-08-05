@@ -40,7 +40,7 @@ test('stats are derived from current model facts', () => {
   assert.equal(stats.vendorCount, new Set(aiModels.map((model) => model.vendorSlug)).size);
   assert.equal(stats.reviewedCount, aiModels.length);
   assert.equal(stats.staleCount, 0);
-  assert.equal(stats.updatedAt, '2026-07-22');
+  assert.equal(stats.updatedAt, '2026-08-05');
 });
 
 test('search matches names, official IDs, vendors, families, aliases and tasks', () => {

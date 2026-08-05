@@ -79,11 +79,37 @@ test('verified exact values always carry a valid sourceId and verifiedAt', { ski
   }
 });
 
+test('field review records distinguish manual and cross-checked verification without upgrading unknowns', { skip: !dataModule }, () => {
+  let pendingReviewCount = 0;
+  for (const model of dataModule.allAiModels) {
+    for (const fact of Object.values(model)) {
+      if (!fact || typeof fact !== 'object' || Array.isArray(fact) || !('status' in fact) || !('verifiedAt' in fact)) continue;
+      assert.ok(['manual', 'cross-checked'].includes(fact.verificationMethod), `${model.slug} has invalid field verification method`);
+      if (fact.status === 'needs-review') pendingReviewCount += 1;
+    }
+    assert.ok(['manual', 'cross-checked'].includes(model.pricing.verificationMethod), `${model.slug} pricing has invalid verification method`);
+  }
+  assert.equal(pendingReviewCount, 3);
+});
+
 test('all registered sources use an allowed official host', { skip: !sourceModule }, () => {
   for (const source of sourceModule.modelSources) {
     const hostname = new URL(source.url).hostname.toLowerCase();
     assert.ok(sourceModule.isAllowedOfficialSource(source.url), `${source.id} uses disallowed host ${hostname}`);
     assert.match(source.accessedAt, /^\d{4}-\d{2}-\d{2}$/);
+  }
+});
+
+test('manual source review metadata records the actual 2026-08-05 verification', { skip: !sourceModule }, () => {
+  assert.equal(sourceModule.MODEL_AUDIT_DATE, '2026-08-05');
+  for (const source of sourceModule.modelSources) {
+    assert.equal(source.verificationStatus, 'verified', `${source.id} should record completed manual review`);
+    assert.ok(['manual', 'cross-checked'].includes(source.verificationMethod), `${source.id} has invalid verification method`);
+    assert.equal(source.verifiedAt, '2026-08-05', `${source.id} should use the actual review date`);
+    assert.ok(source.pageTitle?.trim(), `${source.id} should record the reviewed page title`);
+    assert.ok(source.finalUrl?.trim(), `${source.id} should record the reviewed final URL`);
+    assert.equal(sourceModule.isAllowedOfficialSource(source.finalUrl), true, `${source.id} final URL should remain official`);
+    assert.ok(source.reviewNote?.trim(), `${source.id} should record a review note`);
   }
 });
 

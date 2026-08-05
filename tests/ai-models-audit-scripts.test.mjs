@@ -30,6 +30,21 @@ test('source audit detects redirects and reachability without mutating model dat
   assert.equal(result[1].redirected, true);
 });
 
+test('source audit does not reopen completed manual review when automated access fails', async () => {
+  const { auditSources } = await import(auditUrl);
+  const failedFetch = async () => { throw new Error('blocked by automated access policy'); };
+  const [result] = await auditSources([{
+    id: 'manual-source',
+    url: 'https://docs.anthropic.com/en/docs/about-claude/models/overview',
+    verificationStatus: 'verified',
+    verificationMethod: 'manual',
+    verifiedAt: '2026-08-05'
+  }], { fetchImpl: failedFetch });
+  assert.equal(result.reachable, false);
+  assert.equal(result.manualVerified, true);
+  assert.equal(result.needsManualReview, false);
+});
+
 test('freshness audit checks review periods, lifecycle replacements and provenance', async () => {
   const { checkModelFreshness } = await import(freshnessUrl);
   const { allAiModels } = await import('../src/lib/model-data.mjs');
@@ -37,6 +52,15 @@ test('freshness audit checks review periods, lifecycle replacements and provenan
   assert.equal(result.errors.length, 0);
   assert.equal(result.summary.checkedModels, allAiModels.length);
   assert.ok(result.summary.checkedFacts > 0);
+});
+
+test('completed 2026-08-05 review advances the model-level review window without changing the catalog', async () => {
+  const { checkModelFreshness } = await import(freshnessUrl);
+  const { allAiModels } = await import('../src/lib/model-data.mjs');
+  const result = checkModelFreshness(allAiModels, { asOf: '2026-08-05' });
+  assert.equal(result.errors.length, 0);
+  assert.equal(result.summary.staleModels, 0);
+  assert.equal(result.summary.checkedModels, 31);
 });
 
 test('report generator returns Markdown with model, source, price and stale counts', async () => {
@@ -51,4 +75,7 @@ test('report generator returns Markdown with model, source, price and stale coun
   assert.match(markdown, new RegExp(`排除与归档记录：${archivedAiModels.length}`));
   assert.doesNotMatch(markdown, /Kimi K3.*needs-review/);
   assert.match(markdown, /当前模型：31/);
+  assert.match(markdown, /最新人工来源复核日期：2026-08-05/);
+  assert.match(markdown, /已人工核实官方来源：53/);
+  assert.match(markdown, /待人工复核官方来源：0/);
 });

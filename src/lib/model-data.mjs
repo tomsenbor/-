@@ -8,25 +8,32 @@ export const MODEL_FACT_STATUSES = Object.freeze([
   'verified', 'needs-review', 'official-unpublished', 'unpublished', 'not-applicable'
 ]);
 
+const verificationMethodForSource = (sourceId) => modelSourceById.get(sourceId)?.crossChecked ? 'cross-checked' : 'manual';
+const MODEL_NEXT_REVIEW_DATE = '2026-08-12';
+
 export const verifiedFact = (value, sourceId, unit = null, note = null) => ({
-  value, unit, status: 'verified', sourceId, verifiedAt: MODEL_AUDIT_DATE, note
+  value, unit, status: 'verified', sourceId, verifiedAt: MODEL_AUDIT_DATE, note,
+  verificationMethod: verificationMethodForSource(sourceId)
 });
 
 export const unpublishedFact = (note = '官方未公开', sourceId = null) => ({
-  value: null, unit: null, status: 'official-unpublished', sourceId, verifiedAt: MODEL_AUDIT_DATE, note
+  value: null, unit: null, status: 'official-unpublished', sourceId, verifiedAt: MODEL_AUDIT_DATE, note,
+  verificationMethod: verificationMethodForSource(sourceId)
 });
 
 export const reviewFact = (note = '待复核', sourceId = null) => ({
-  value: null, unit: null, status: 'needs-review', sourceId, verifiedAt: MODEL_AUDIT_DATE, note
+  value: null, unit: null, status: 'needs-review', sourceId, verifiedAt: MODEL_AUDIT_DATE, note,
+  verificationMethod: verificationMethodForSource(sourceId)
 });
 
 export const notApplicableFact = (note, sourceId = null) => ({
-  value: null, unit: null, status: 'not-applicable', sourceId, verifiedAt: MODEL_AUDIT_DATE, note
+  value: null, unit: null, status: 'not-applicable', sourceId, verifiedAt: MODEL_AUDIT_DATE, note,
+  verificationMethod: verificationMethodForSource(sourceId)
 });
 
 const moonshotVerifiedFact = (value, unit = null, note = null) => ({
   ...verifiedFact(value, 'moonshot-kimi-k3', unit, note),
-  verificationMethod: 'manual-official-page-review'
+  verificationMethod: 'manual'
 });
 
 const moonshotUnpublishedFact = (note) => ({
@@ -36,7 +43,7 @@ const moonshotUnpublishedFact = (note) => ({
   sourceId: 'moonshot-kimi-k3',
   verifiedAt: MODEL_AUDIT_DATE,
   note,
-  verificationMethod: 'manual-official-page-review'
+  verificationMethod: 'manual'
 });
 
 const isFact = (value) => value && typeof value === 'object' && !Array.isArray(value) && 'status' in value && 'verifiedAt' in value;
@@ -67,7 +74,8 @@ const emptyPricing = (status = 'official-unpublished', note = '官方公开价�
   region: null,
   sourceId,
   verifiedAt: MODEL_AUDIT_DATE,
-  note
+  note,
+  verificationMethod: verificationMethodForSource(sourceId)
 });
 
 const tokenPricing = ({
@@ -86,7 +94,8 @@ const tokenPricing = ({
   region,
   sourceId,
   verifiedAt: MODEL_AUDIT_DATE,
-  note
+  note,
+  verificationMethod: verificationMethodForSource(sourceId)
 });
 
 const commercialDefaults = (sourceId) => ({
@@ -148,14 +157,14 @@ function createModel({
     knowledgeCutoff, contextWindow, maxOutputTokens, inputModalities, outputModalities,
     reasoningModes, reasoningEffortLevels, ...resolved, license, parameterCount,
     activeParameterCount, localDeployment: resolved.localDeployment, regions,
-    lastVerifiedAt: MODEL_AUDIT_DATE, nextReviewAt: '2026-07-29', sourceIds: resolvedSourceIds,
+    lastVerifiedAt: MODEL_AUDIT_DATE, nextReviewAt: MODEL_NEXT_REVIEW_DATE, sourceIds: resolvedSourceIds,
     pricing, summary, positioning, taskIds, type, benchmarks, limitations, recommendedScenarios,
     versionRelations, detailLevel,
     aliases: [...new Set(officialAliases)],
     verification: {
       status: unknownCount ? '部分核实' : '已核实',
       checkedAt: MODEL_AUDIT_DATE,
-      nextReviewAt: '2026-07-29',
+      nextReviewAt: MODEL_NEXT_REVIEW_DATE,
       confidence: unknownCount ? 'partial' : 'verified',
       verifiedFieldCount: verifiedCount,
       sourceCount: resolvedSourceIds.length

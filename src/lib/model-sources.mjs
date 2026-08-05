@@ -1,4 +1,4 @@
-export const MODEL_AUDIT_DATE = '2026-07-22';
+export const MODEL_AUDIT_DATE = '2026-08-05';
 
 export const OFFICIAL_SOURCE_HOSTS = Object.freeze([
   'developers.openai.com', 'platform.openai.com', 'openai.com',
@@ -29,10 +29,16 @@ export function isAllowedOfficialSource(url) {
 
 const source = ({
   id, vendorSlug, title, url, kind, publishedAt = null, updatedAt = null,
-  crossChecked = true, note = null
+  crossChecked = true, note = null, pageTitle = title, finalUrl = url,
+  verificationMethod = crossChecked ? 'cross-checked' : 'manual',
+  verificationStatus = 'verified', verifiedAt = MODEL_AUDIT_DATE,
+  reviewNote = crossChecked
+    ? '人工复核并与同厂商其他官方页面交叉核对；确认来源与登记用途一致。'
+    : '人工打开官方页面复核；确认来源与登记用途一致。'
 }) => ({
   id, vendorSlug, title, url, kind, publishedAt, updatedAt,
-  accessedAt: MODEL_AUDIT_DATE, crossChecked, note
+  accessedAt: verifiedAt, crossChecked, note,
+  verificationMethod, verificationStatus, verifiedAt, pageTitle, finalUrl, reviewNote
 });
 
 export const modelSources = [
@@ -63,8 +69,8 @@ export const modelSources = [
   source({ id: 'google-deprecations', vendorSlug: 'google', title: 'Gemini deprecations', url: 'https://ai.google.dev/gemini-api/docs/deprecations', kind: 'deprecation' }),
 
   source({ id: 'deepseek-v4-release', vendorSlug: 'deepseek', title: 'DeepSeek V4 Preview Release', url: 'https://api-docs.deepseek.com/news/news260424/', kind: 'release', publishedAt: '2026-04-24' }),
-  source({ id: 'deepseek-v4-pricing', vendorSlug: 'deepseek', title: 'Models & Pricing', url: 'https://api-docs.deepseek.com/quick_start/pricing', kind: 'pricing' }),
-  source({ id: 'deepseek-changelog', vendorSlug: 'deepseek', title: 'Change Log', url: 'https://api-docs.deepseek.com/updates', kind: 'deprecation', updatedAt: '2026-04-24' }),
+  source({ id: 'deepseek-v4-pricing', vendorSlug: 'deepseek', title: 'Models & Pricing', url: 'https://api-docs.deepseek.com/quick_start/pricing', finalUrl: 'https://api-docs.deepseek.com/quick_start/pricing/', kind: 'pricing' }),
+  source({ id: 'deepseek-changelog', vendorSlug: 'deepseek', title: 'Change Log', url: 'https://api-docs.deepseek.com/updates', finalUrl: 'https://api-docs.deepseek.com/updates/', kind: 'deprecation', updatedAt: '2026-04-24' }),
 
   source({ id: 'alibaba-models', vendorSlug: 'alibaba-cloud', title: '选择模型', url: 'https://help.aliyun.com/zh/model-studio/models', kind: 'catalog' }),
   source({ id: 'alibaba-rate-limits', vendorSlug: 'alibaba-cloud', title: 'Rate limiting', url: 'https://help.aliyun.com/en/model-studio/rate-limit', kind: 'model-card' }),

@@ -2,16 +2,20 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { archivedAiModels, currentAiModels, getModelDataStats, modelSources } from '../src/lib/model-data.mjs';
+import { MODEL_AUDIT_DATE } from '../src/lib/model-sources.mjs';
 import { checkModelFreshness } from './check-model-freshness.mjs';
 
 export const DEFAULT_REPORT_PATH = 'docs/research/generated-ai-models-data-audit-2026-07-22.md';
 
 export function buildAuditReport() {
   const stats = getModelDataStats(currentAiModels, modelSources);
-  const freshness = checkModelFreshness(currentAiModels, { asOf: '2026-07-22' });
+  const freshness = checkModelFreshness(currentAiModels, { asOf: MODEL_AUDIT_DATE });
+  const verifiedSourceCount = modelSources.filter((source) => source.verificationStatus === 'verified').length;
+  const pendingSourceCount = modelSources.length - verifiedSourceCount;
   const lines = [
     '# AI 模型数据审计报告', '',
-    `生成日期：${stats.updatedAt}`, '',
+    `生成日期：${MODEL_AUDIT_DATE}`,
+    `最新人工来源复核日期：${MODEL_AUDIT_DATE}`, '',
     '## 汇总', '',
     `- 当前模型：${stats.currentModelCount}`,
     `- 排除与归档记录：${archivedAiModels.length}`,
@@ -20,6 +24,8 @@ export function buildAuditReport() {
     `- 待复核字段：${stats.pendingReviewFieldCount}`,
     `- 价格完整模型：${stats.priceCompleteModelCount}`,
     `- 官方来源：${stats.sourceCount}`,
+    `- 已人工核实官方来源：${verifiedSourceCount}`,
+    `- 待人工复核官方来源：${pendingSourceCount}`,
     `- 过期数据：${freshness.summary.staleModels}`,
     `- 结构错误：${freshness.errors.length}`, '',
     '## 厂商与当前模型', ''

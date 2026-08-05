@@ -98,8 +98,8 @@ test('Kimi K3 exact product facts carry field-level official provenance', () => 
     const fact = kimi[field];
     assert.equal(fact.status, 'verified', `kimi-k3.${field} must be verified`);
     assert.equal(fact.sourceId, 'moonshot-kimi-k3');
-    assert.equal(fact.verifiedAt, '2026-07-22');
-    assert.equal(fact.verificationMethod, 'manual-official-page-review');
+    assert.equal(fact.verifiedAt, '2026-08-05');
+    assert.equal(fact.verificationMethod, 'manual');
   }
 });
 
