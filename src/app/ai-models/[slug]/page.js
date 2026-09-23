@@ -16,7 +16,7 @@ import {
   getOfficialModelIdValue,
   getLifecycleLabel
 } from '../../../lib/model-explorer.mjs';
-import { breadcrumbJsonLd, buildCanonicalUrl, pageMetadata } from '../../../lib/seo.mjs';
+import { breadcrumbJsonLd, buildCanonicalUrl, modelMetaDescription, pageMetadata } from '../../../lib/seo.mjs';
 import styles from './page.module.css';
 
 const sectionLinks = [
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
   const vendor = getVendor(model);
   return pageMetadata({
     title: `${model.name} 模型参数、价格与官方来源`,
-    description: `${model.name} 是 ${vendor?.name || '厂商'} 的 ${model.family} 模型。查看官方模型 ID、生命周期、已核实参数、价格与字段级来源。`,
+    description: modelMetaDescription(model, vendor?.name),
     path: `/ai-models/${model.slug}`
   });
 }
@@ -105,6 +105,9 @@ function PricingValue({ model, label, value, note = null }) {
 const rawPrice = (pricing, value) => typeof value === 'number'
   ? `${({ USD: '$', CNY: '¥', EUR: '€' })[pricing.currency] || `${pricing.currency} `}${value} / ${pricing.billingUnit}`
   : factStatusLabel(pricing.status);
+
+const processingTierLabels = { standard: 'Standard', batch: 'Batch', flex: 'Flex', fast: 'Fast mode' };
+const contextLabels = { shortContext: '短上下文', longContext: '长上下文' };
 
 function EmptyState({ children }) {
   return <p className={styles.emptyState}>{children}</p>;
@@ -225,9 +228,24 @@ export default async function AiModelDetailPage({ params }) {
               <PricingValue model={model} label="缓存价格" value={rawPrice(pricing, pricing.standard.cachedInput)} />
               <PricingValue model={model} label="Batch 价格" value={`输入 ${rawPrice(pricing, pricing.batch.input)} · 输出 ${rawPrice(pricing, pricing.batch.output)}`} />
               <PricingValue model={model} label="长上下文价格" value={longContextValue} />
-              <PricingValue model={model} label="Priority 价格" value={`输入 ${rawPrice(pricing, pricing.priority.input)} · 输出 ${rawPrice(pricing, pricing.priority.output)}`} />
+              <PricingValue model={model} label="Fast mode / Priority 价格" value={`输入 ${rawPrice(pricing, pricing.priority.input)} · 输出 ${rawPrice(pricing, pricing.priority.output)}`} />
               <PricingValue model={model} label="地区与币种" value={`${pricing.region || '官方未公开'} · ${pricing.currency || '官方未公开'}`} note={pricing.note} />
             </dl>
+            {pricing.processingTiers ? (
+              <div className={styles.benchmarkTable}>
+                <table>
+                  <caption>GPT-6 分层价格（每 1M tokens）</caption>
+                  <thead><tr><th>处理层级</th><th>上下文</th><th>输入</th><th>缓存输入</th><th>缓存写入</th><th>输出</th></tr></thead>
+                  <tbody>{Object.entries(pricing.processingTiers).flatMap(([tier, contexts]) => Object.entries(contexts).map(([context, prices]) => (
+                    <tr key={`${tier}-${context}`}>
+                      <td>{processingTierLabels[tier] || tier}</td><td>{contextLabels[context] || context}</td>
+                      <td>{rawPrice(pricing, prices.input)}</td><td>{rawPrice(pricing, prices.cachedInput)}</td>
+                      <td>{rawPrice(pricing, prices.cacheWrite)}</td><td>{rawPrice(pricing, prices.output)}</td>
+                    </tr>
+                  )))}</tbody>
+                </table>
+              </div>
+            ) : null}
           </section>
 
           <section id="benchmarks" className={styles.contentSection}>

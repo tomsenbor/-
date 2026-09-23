@@ -14,26 +14,30 @@ import { modelTasks, modelVendors } from '../src/lib/model-content.mjs';
 import { modelSourceById } from '../src/lib/model-sources.mjs';
 
 const expectedCurrentSlugs = [
-  'gpt-5-6-sol',
-  'gpt-5-6-terra',
-  'gpt-5-6-luna',
+  'gpt-6-astra',
+  'gpt-6-sol',
+  'gpt-6-luna',
+  'claude-opus-5-5',
+  'claude-fable-5-1',
+  'claude-mythos-5-1',
+  'gemini-3-8-flash',
+  'deepseek-v4-1-flash',
+  'qwen3-8-max',
+  'qwen3-8-flash',
+  'muse-spark',
+  'grok-4-7',
+  'glm-5-3',
+  'glm-5-3-flash',
   'gpt-5-3-codex',
   'gpt-oss-120b',
   'gpt-oss-20b',
   'claude-sonnet-5',
-  'claude-opus-4-8',
   'claude-haiku-4-5',
   'gemini-3-1-pro-preview',
-  'gemini-3-6-flash',
   'gemini-3-5-flash-lite',
-  'deepseek-v4-pro',
-  'deepseek-v4-flash',
-  'qwen3-7-max',
   'qwen3-7-plus',
-  'qwen3-6-flash',
   'llama-4-scout',
   'llama-4-maverick',
-  'grok-4-5',
   'grok-build-0-1',
   'mistral-medium-3-5',
   'mistral-small-4',
@@ -42,9 +46,7 @@ const expectedCurrentSlugs = [
   'ministral-3-8b',
   'ministral-3-3b',
   'codestral-25-08',
-  'kimi-k3',
-  'glm-5-2',
-  'glm-5v-turbo'
+  'kimi-k3'
 ];
 
 const removedSlugs = [
@@ -58,16 +60,20 @@ const removedSlugs = [
   'glm-5-turbo',
   'gpt-4o',
   'claude-sonnet-4',
-  'deepseek-chat'
+  'deepseek-chat',
+  'gpt-5-6-sol', 'gpt-5-6-terra', 'gpt-5-6-luna', 'claude-opus-4-8',
+  'gemini-3-6-flash', 'deepseek-v4-pro', 'deepseek-v4-flash', 'qwen3-7-max',
+  'qwen3-6-flash', 'grok-4-5', 'glm-5-2', 'glm-5v-turbo'
 ];
 
 test('currentModels contains only the official-confirmed latest catalog', () => {
   assert.deepEqual(currentAiModels.map((model) => model.slug), expectedCurrentSlugs);
-  assert.ok(currentAiModels.every((model) => ['stable', 'preview', 'open-weight'].includes(model.lifecycleStatus)));
+  assert.ok(currentAiModels.every((model) => ['stable', 'preview', 'open-weight', 'current'].includes(model.lifecycleStatus)));
   assert.ok(currentAiModels.every((model) => (
     typeof model.officialModelId === 'string'
       ? model.officialModelId.trim().length > 0
-      : model.officialModelId?.status === 'unpublished' && model.officialModelId.value === null
+      : ['unpublished', 'official-unpublished'].includes(model.officialModelId?.status) && model.officialModelId.value === null
+        || model.officialModelId?.status === 'verified' && Boolean(model.officialModelId.value && model.officialModelId.sourceId && model.officialModelId.verifiedAt)
   )));
 });
 
@@ -158,11 +164,11 @@ test('catalog transparency statistics are derived from current models only', () 
   assert.equal(stats.openWeightModelCount, currentAiModels.filter((model) => model.openWeights.value === true).length);
   assert.equal(stats.previewModelCount, currentAiModels.filter((model) => model.releaseChannel === 'preview').length);
   assert.equal(stats.sitemapUrlCount, modelRoutes.length + 1);
-  assert.equal(stats.currentModelCount, 31);
+  assert.equal(stats.currentModelCount, 33);
   assert.equal(stats.vendorCount, 10);
-  assert.equal(stats.familyCount, 15);
-  assert.equal(stats.apiModelCount, 26);
-  assert.equal(stats.sitemapUrlCount, 32);
+  assert.equal(stats.familyCount, 18);
+  assert.equal(stats.apiModelCount, 28);
+  assert.equal(stats.sitemapUrlCount, 34);
 });
 
 test('overview, detail generation and sitemap consume current model routes only', async () => {

@@ -24,7 +24,7 @@ test('AI tools page exposes the exploration center SEO structure', async () => {
 
   assert.match(page, /const pageTitle = '全球 AI 工具库'/);
   assert.match(page, /探索100\+精选AI工具/);
-  assert.match(component, /<h1 id="ai-tools-title">探索适合你的 AI 工具<\/h1>/);
+  assert.match(component, /<h1 id="ai-tools-title">探索适合你的<br className=\{styles\.mobileOnlyBreak\} \/> AI 工具<\/h1>/);
   assert.match(component, /<p className=\{styles\.heroEyebrow\}>AI 工具探索中心<\/p>/);
   assert.equal((combined.match(/<h1\b/g) || []).length, 1, 'The page should expose one H1');
   assert.match(component, /<dt>\{stats\.tools\}\+<\/dt><dd>AI工具<\/dd>/);
@@ -53,6 +53,10 @@ test('AI tools page uses the immersive V2.1 information architecture', async () 
     '少试错，更快找到合适工具',
     '开始探索你的 AI 工作流'
   ]) {
+    if (heading === '探索适合你的 AI 工具') {
+      assert.match(component, /探索适合你的<br className=\{styles\.mobileOnlyBreak\} \/> AI 工具/);
+      continue;
+    }
     assert.match(component, new RegExp(heading.replace('+', '\\+')), `Missing ${heading}`);
   }
 

@@ -1,10 +1,12 @@
 import {
+  categories,
   comparisons,
   guides as sourceGuides,
   tools,
   videos
 } from './site-data.mjs';
 import { seoGuideSeeds } from './seo-guide-seeds.mjs';
+import { doubaoCopywritingGuide } from './doubao-copywriting-guide.mjs';
 
 export { seoGuideSeeds };
 
@@ -94,7 +96,9 @@ const sourceCategoryMap = {
 
 const toolBySlug = new Map(tools.map((tool) => [tool.slug, tool]));
 const guideCategoryBySlug = new Map(guideCategories.map((category) => [category.slug, category]));
-const allSourceGuides = [...sourceGuides, ...seoGuideSeeds];
+const allSourceGuides = [...sourceGuides, ...seoGuideSeeds].map((guide) => (
+  guide.slug === 'doubao-xiaohongshu-copywriting' ? { ...guide, ...doubaoCopywritingGuide } : guide
+));
 
 const GUIDE_AUTHOR = 'AI效率工具库编辑团队';
 const GUIDE_REVIEWER = 'AI工具研究组';
@@ -173,7 +177,7 @@ const enrichedGuides = allSourceGuides.map((guide) => {
     level: guide.level || 'beginner',
     searchIntent,
     primaryKeyword,
-    faq: buildIntentFaq(guide, searchIntent, primaryKeyword),
+    faq: guide.slug === 'doubao-xiaohongshu-copywriting' ? guide.faq : buildIntentFaq(guide, searchIntent, primaryKeyword),
     topicSlugs: guide.topicSlugs || [contentCategorySlug, guide.toolSlug].filter(Boolean),
     contentCategorySlug,
     relatedToolsSlugs: guide.relatedToolsSlugs || [guide.toolSlug].filter(Boolean),
@@ -270,6 +274,21 @@ function buildGuideRelationships(guide) {
 export const guides = enrichedGuides.map((guide) => ({
   ...guide,
   ...buildGuideRelationships(guide)
+}));
+
+export const guideRoutes = guides.map((guide) => `/guides/${guide.slug}`);
+
+export const guideDiscoveryLinks = guideCategories.map((category) => ({
+  href: `/guides/category/${category.slug}`,
+  label: `${category.name}教程`,
+  description: category.description,
+  count: guides.filter((guide) => guide.contentCategorySlug === category.slug).length
+}));
+
+export const topicDiscoveryLinks = categories.map((category) => ({
+  href: `/categories/${category.slug}`,
+  label: category.name,
+  description: category.description
 }));
 
 const guideBySlug = new Map(guides.map((guide) => [guide.slug, guide]));

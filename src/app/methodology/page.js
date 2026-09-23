@@ -1,4 +1,5 @@
 import {
+  citationTargets,
   TOOL_RATING_METHODOLOGY,
 } from '../../lib/site-data.mjs';
 import { pageMetadata } from '../../lib/seo.mjs';
@@ -18,7 +19,7 @@ const evaluationDimensions = [
   ['实际工作场景', '通过写作、资料整理、搜索、设计、视频、办公和编程等任务观察实际表现。']
 ];
 
-const METHODOLOGY_UPDATED_AT = '2026-08-04';
+const METHODOLOGY_UPDATED_AT = '2026-09-23';
 
 export default function MethodologyPage() {
   return (
@@ -95,6 +96,23 @@ export default function MethodologyPage() {
           <p>模型条目与 AI 工具评测分开维护。上下文、最大输出、知识截止、价格、发布时间和生命周期等易变化字段分别记录来源与核查日期；产品已经发布但 API 信息尚未公布时，会明确区分网页可用性与 API 可用性。</p>
           <p>只有来源、测试版本、发布时间和核查日期可追溯时，才展示公开基准数据。没有可靠统一数据时，页面显示“当前暂无可核查的统一数据”，不会生成演示分数或进度条。</p>
           <p>无法确认的字段标记为“待复核”或“官方未公开”；开放权重不自动等同于完全开源。</p>
+        </section>
+
+        <section id="citation">
+          <h2>引用本站数据</h2>
+          <p>媒体、教程作者和研究者可以引用本站已公开页面。请链接到实际使用的数据页，并保留页面标注的核查日期；模型参数、价格和生命周期等易变化字段还应同时核对对应官方来源。</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {citationTargets.map((target) => (
+              <article key={target.id} className="min-w-0 rounded-lg border border-line bg-slate-50 p-4">
+                <h3 className="text-base font-black text-ink">
+                  <Link href={target.path}>{target.label}</Link>
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-muted">复制下方 HTML，可在相关文章或资料页中保留清晰、可追溯的来源链接。</p>
+                <pre className="mt-3 overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-5 text-slate-100"><code>{target.html}</code></pre>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4">本站不要求关键词锚文本、互换链接或隐藏链接；引用文字应自然说明目标页面内容。</p>
         </section>
 
         <section>

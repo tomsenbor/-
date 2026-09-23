@@ -46,23 +46,24 @@ test('all ten vendors resolve to non-empty local image logos', { skip: !logoModu
   }
 });
 
-test('all 31 current models resolve through the locked vendor or family identity', { skip: !logoModuleExists }, async () => {
+test('all current models resolve through the locked vendor or family identity', { skip: !logoModuleExists }, async () => {
   const { resolveModelLogo } = await import(logoMapUrl);
   const expectedLogos = new Map([
-    ['gpt-5-6-sol', 'openai.svg'],
+    ['gpt-6-sol', 'openai.svg'],
+    ['claude-opus-5-5', 'anthropic.svg'],
     ['claude-sonnet-5', 'anthropic.svg'],
     ['gemini-3-1-pro-preview', 'google-gemini.svg'],
-    ['deepseek-v4-pro', 'deepseek.svg'],
-    ['qwen3-7-max', 'qwen.svg'],
+    ['deepseek-v4-1-flash', 'deepseek.svg'],
+    ['qwen3-8-max', 'qwen.svg'],
     ['llama-4-scout', 'meta.svg'],
-    ['grok-4-5', 'xai.png'],
+    ['grok-4-7', 'xai.png'],
     ['mistral-medium-3-5', 'mistral-ai.svg'],
     ['kimi-k3', 'moonshot-kimi.svg'],
-    ['glm-5-2', 'zhipu-glm.svg']
+    ['glm-5-3', 'zhipu-glm.svg']
   ]);
 
-  assert.equal(currentAiModels.length, 31);
-  assert.equal(modelRoutes.length, 31);
+  assert.equal(currentAiModels.length, 33);
+  assert.equal(modelRoutes.length, 33);
 
   for (const model of currentAiModels) {
     const logo = resolveModelLogo(model);

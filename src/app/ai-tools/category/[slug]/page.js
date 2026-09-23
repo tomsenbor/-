@@ -7,7 +7,7 @@ import {
   getToolsByCategory,
   toolCategories
 } from '../../../../lib/tool-content.mjs';
-import { breadcrumbJsonLd, pageMetadata } from '../../../../lib/seo.mjs';
+import { breadcrumbJsonLd, categoryMetaDescription, pageMetadata } from '../../../../lib/seo.mjs';
 
 export function generateStaticParams() {
   return toolCategories.map((category) => ({ slug: category.slug }));
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   if (!category) return {};
   return pageMetadata({
     title: `${category.name}推荐与教程`,
-    description: category.description,
+    description: categoryMetaDescription(category),
     path: `/ai-tools/category/${category.slug}`
   });
 }

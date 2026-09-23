@@ -11,17 +11,17 @@ import {
 } from '../src/lib/model-explorer.mjs';
 
 test('current catalog and lifecycle archive have deterministic unique records', () => {
-  assert.equal(aiModels.length, 31);
+  assert.equal(aiModels.length, 33);
   assert.equal(allAiModels.length, aiModels.length);
   assert.equal(modelVendors.length, 10);
   assert.equal(new Set(allAiModels.map((model) => model.slug)).size, aiModels.length);
   assert.deepEqual(aiModels.slice(0, 5).map((model) => model.name), [
-    'GPT-5.6 Sol', 'GPT-5.6 Terra', 'GPT-5.6 Luna', 'GPT-5.3-Codex', 'gpt-oss-120b'
+    'GPT-6 Astra', 'GPT-6 Sol', 'GPT-6 Luna', 'Claude Opus 5', 'Claude Fable 5'
   ]);
 });
 
 test('featured current details and generated routes are deterministic', () => {
-  assert.deepEqual(featuredDetailSlugs, ['gpt-5-6-sol', 'claude-sonnet-5', 'gemini-3-1-pro-preview']);
+  assert.deepEqual(featuredDetailSlugs, ['gpt-6-astra', 'claude-opus-5-5', 'gemini-3-1-pro-preview']);
   assert.ok(featuredDetailSlugs.every((slug) => getModelBySlug(slug)?.detailLevel === 'featured'));
   assert.deepEqual(modelRoutes, allAiModels.map((model) => `/ai-models/${model.slug}`));
   assert.ok(modelRoutes.every((route) => route !== '/ai-models/compare'));
@@ -40,26 +40,26 @@ test('stats are derived from current model facts', () => {
   assert.equal(stats.vendorCount, new Set(aiModels.map((model) => model.vendorSlug)).size);
   assert.equal(stats.reviewedCount, aiModels.length);
   assert.equal(stats.staleCount, 0);
-  assert.equal(stats.updatedAt, '2026-08-05');
+  assert.equal(stats.updatedAt, '2026-09-23');
 });
 
 test('search matches names, official IDs, vendors, families, aliases and tasks', () => {
   assert.deepEqual(searchModels(aiModels, 'GPT', { vendors: modelVendors, tasks: modelTasks }).map((model) => model.slug), [
-    'gpt-5-6-sol', 'gpt-5-6-terra', 'gpt-5-6-luna', 'gpt-5-3-codex', 'gpt-oss-120b', 'gpt-oss-20b'
+    'gpt-6-astra', 'gpt-6-sol', 'gpt-6-luna', 'gpt-5-3-codex', 'gpt-oss-120b', 'gpt-oss-20b'
   ]);
-  assert.equal(searchModels(aiModels, 'Anthropic', { vendors: modelVendors, tasks: modelTasks }).length, 3);
+  assert.equal(searchModels(aiModels, 'Anthropic', { vendors: modelVendors, tasks: modelTasks }).length, 5);
   assert.equal(searchModels(aiModels, 'Llama', { vendors: modelVendors, tasks: modelTasks }).length, 2);
   assert.ok(searchModels(aiModels, '编程', { vendors: modelVendors, tasks: modelTasks }).some((model) => model.slug === 'gpt-5-3-codex'));
   assert.equal(searchModels(aiModels, '', { vendors: modelVendors, tasks: modelTasks }).length, aiModels.length);
 });
 
 test('filters combine official fields and lifecycle values', () => {
-  assert.deepEqual(filterModels(aiModels, { vendorId: 'alibaba-cloud', taskId: 'coding' }).map((model) => model.slug), ['qwen3-7-max']);
+  assert.deepEqual(filterModels(aiModels, { vendorId: 'alibaba-cloud', taskId: 'coding' }).map((model) => model.slug), ['qwen3-8-max', 'qwen3-8-flash']);
   assert.equal(filterModels(allAiModels, { lifecycleStatus: 'current' }).length, aiModels.length);
   assert.equal(filterModels(allAiModels, { lifecycleStatus: 'deprecated' }).length, 0);
   assert.equal(filterModels(allAiModels, { lifecycleStatus: 'retired' }).length, 0);
   assert.deepEqual(filterModels(aiModels, { lifecycleStatus: 'preview' }).map((model) => model.slug), [
-    'gemini-3-1-pro-preview', 'deepseek-v4-pro', 'deepseek-v4-flash', 'grok-build-0-1'
+    'muse-spark', 'gemini-3-1-pro-preview', 'grok-build-0-1'
   ]);
   assert.ok(filterModels(aiModels, { contextBucket: 'long' }).length > 0);
   assert.ok(filterModels(aiModels, { priceBucket: 'low' }).length > 0);
@@ -71,15 +71,15 @@ test('numeric and date sorts keep unknown values at the end', () => {
     assert.equal(sorted.length, aiModels.length);
   }
   assert.equal(sortModels(aiModels, 'context')[0].slug, 'llama-4-scout');
-  assert.equal(sortModels(aiModels, 'price')[0].slug, 'ministral-3-3b');
+  assert.equal(sortModels(aiModels, 'price')[0].slug, 'gpt-6-luna');
 });
 
 test('comparison selection remains deterministic and capped at four', () => {
   let selected = [];
-  for (const slug of ['gpt-5-6-sol', 'claude-sonnet-5', 'gemini-3-1-pro-preview', 'deepseek-v4-pro']) selected = toggleComparisonSlug(selected, slug);
+  for (const slug of ['gpt-6-sol', 'claude-sonnet-5', 'gemini-3-1-pro-preview', 'deepseek-v4-1-flash']) selected = toggleComparisonSlug(selected, slug);
   assert.equal(selected.length, 4);
-  assert.deepEqual(toggleComparisonSlug(selected, 'qwen3-7-max'), selected);
-  assert.deepEqual(toggleComparisonSlug(selected, 'gpt-5-6-sol'), selected.slice(1));
+  assert.deepEqual(toggleComparisonSlug(selected, 'qwen3-8-max'), selected);
+  assert.deepEqual(toggleComparisonSlug(selected, 'gpt-6-sol'), selected.slice(1));
 });
 
 test('comparison rows use sourced fields and never expose ranking', () => {

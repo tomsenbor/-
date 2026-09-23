@@ -48,7 +48,7 @@ test('source audit does not reopen completed manual review when automated access
 test('freshness audit checks review periods, lifecycle replacements and provenance', async () => {
   const { checkModelFreshness } = await import(freshnessUrl);
   const { allAiModels } = await import('../src/lib/model-data.mjs');
-  const result = checkModelFreshness(allAiModels, { asOf: '2026-07-22' });
+  const result = checkModelFreshness(allAiModels, { asOf: '2026-09-23' });
   assert.equal(result.errors.length, 0);
   assert.equal(result.summary.checkedModels, allAiModels.length);
   assert.ok(result.summary.checkedFacts > 0);
@@ -60,7 +60,7 @@ test('completed 2026-08-05 review advances the model-level review window without
   const result = checkModelFreshness(allAiModels, { asOf: '2026-08-05' });
   assert.equal(result.errors.length, 0);
   assert.equal(result.summary.staleModels, 0);
-  assert.equal(result.summary.checkedModels, 31);
+  assert.equal(result.summary.checkedModels, 33);
 });
 
 test('report generator returns Markdown with model, source, price and stale counts', async () => {
@@ -74,8 +74,8 @@ test('report generator returns Markdown with model, source, price and stale coun
   assert.match(markdown, /过期数据/);
   assert.match(markdown, new RegExp(`排除与归档记录：${archivedAiModels.length}`));
   assert.doesNotMatch(markdown, /Kimi K3.*needs-review/);
-  assert.match(markdown, /当前模型：31/);
-  assert.match(markdown, /最新人工来源复核日期：2026-08-05/);
-  assert.match(markdown, /已人工核实官方来源：53/);
+  assert.match(markdown, /当前模型：33/);
+  assert.match(markdown, /最新人工来源复核日期：2026-09-23/);
+  assert.match(markdown, /已人工核实官方来源：76/);
   assert.match(markdown, /待人工复核官方来源：0/);
 });

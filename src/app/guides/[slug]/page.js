@@ -4,7 +4,7 @@ import { GuideRelatedContent } from '../../../components/GuideRelatedContent.jsx
 import { JsonLd } from '../../../components/JsonLd.jsx';
 import { getGuide, getGuideContext, guides } from '../../../lib/guide-content.mjs';
 import { getCategory, tools } from '../../../lib/site-data.mjs';
-import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from '../../../lib/seo.mjs';
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, guideMetaDescription, pageMetadata } from '../../../lib/seo.mjs';
 
 export function generateStaticParams() {
   return guides.map((guide) => ({ slug: guide.slug }));
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   if (!guide) return {};
   return pageMetadata({
     title: guide.title,
-    description: guide.excerpt,
+    description: guideMetaDescription(guide),
     path: `/guides/${guide.slug}`
   });
 }
@@ -701,22 +701,23 @@ export default async function GuideDetailPage({ params }) {
   const tool = getGuideTool(guide);
   const profile = getProfile(guide.categorySlug);
   const draft = guide.tutorialDraft || {};
+  const content = guide.tutorialContent || {};
   const title = normalizeTitle(guide);
-  const description = guide.slug === 'chatgpt-beginner-guide'
+  const description = content.description || (guide.slug === 'chatgpt-beginner-guide'
     ? '面向第一次使用 ChatGPT 的新手，从账号准备、第一次提问、追问优化、提示词模板到结果检查，完成一套可复用的基础使用流程。'
-    : `面向新手整理「${title}」的准备工作、核心方法、跟做步骤、提示词模板和结果检查，帮助你完成一个可复用的 ${profile.label} 工作流。`;
+    : `面向新手整理「${title}」的准备工作、核心方法、跟做步骤、提示词模板和结果检查，帮助你完成一个可复用的 ${profile.label} 工作流。`);
   const nextGuides = getNextGuides(guide);
-  const overview = buildOverview(guide, tool, profile);
-  const audience = buildAudience(guide, profile);
-  const outcomes = buildOutcomes(guide, draft, profile);
-  const prepItems = buildPrep(guide, profile);
-  const method = buildMethod(profile);
-  const steps = buildSteps(guide, draft, profile);
-  const promptTemplates = guide.slug === 'chatgpt-beginner-guide'
+  const overview = content.overview || buildOverview(guide, tool, profile);
+  const audience = content.audience || buildAudience(guide, profile);
+  const outcomes = content.outcomes || buildOutcomes(guide, draft, profile);
+  const prepItems = content.prepItems || buildPrep(guide, profile);
+  const method = content.method || buildMethod(profile);
+  const steps = content.steps || buildSteps(guide, draft, profile);
+  const promptTemplates = content.promptTemplates || (guide.slug === 'chatgpt-beginner-guide'
     ? chatgptPromptTemplates()
-    : basePromptTemplates(profile);
-  const mistakes = buildMistakes();
-  const completionChecks = buildCompletionChecks();
+    : basePromptTemplates(profile));
+  const mistakes = content.mistakes || buildMistakes();
+  const completionChecks = content.completionChecks || buildCompletionChecks();
   const nextLearning = buildNextLearning(guide, profile, nextGuides);
   const guideContext = getGuideContext(guide);
 
@@ -805,7 +806,7 @@ export default async function GuideDetailPage({ params }) {
                 {prepItems.map((item) => <li key={item}>{item}</li>)}
               </ul>
               <div className="tutorial-callout">
-                第一次练习不要选择太复杂的任务。建议从“总结一段文字”“改写一封邮件”“整理一个小清单”开始，任务越具体，输出越容易判断好坏。
+                {content.prepNote || '第一次练习不要选择太复杂的任务。建议从“总结一段文字”“改写一封邮件”“整理一个小清单”开始，任务越具体，输出越容易判断好坏。'}
               </div>
             </section>
 
@@ -965,6 +966,13 @@ export default async function GuideDetailPage({ params }) {
               </div>
             </section>
 
+            {guide.categorySlug === 'ai-subtitle' ? (
+              <section className="guide-section" aria-labelledby="subtitle-tools-title">
+                <h2 id="subtitle-tools-title">继续选择字幕工具</h2>
+                <p>需要查看工具入口、字幕校对步骤和导出前检查项目，可以继续阅读字幕工具分类。</p>
+                <Link href="/categories/ai-subtitle" className="text-sm font-bold text-brand">查看 AI 字幕工具与校对清单 →</Link>
+              </section>
+            ) : null}
             <GuideRelatedContent {...guideContext} />
           </article>
         </main>

@@ -5,7 +5,7 @@ import { pageMetadata } from '../../lib/seo.mjs';
 
 export const metadata = pageMetadata({
   title: 'AI工具对比',
-  description: '对比 ChatGPT、Claude、Gemini、Canva AI 等工具的适合场景、优缺点和选择建议。',
+  description: '对比 ChatGPT、Claude、Gemini、Canva AI 等工具的核心能力、适用场景、上手方式和使用成本，查看优缺点与选择建议，按具体任务判断更适合先体验哪一款。',
   path: '/compare'
 });
 

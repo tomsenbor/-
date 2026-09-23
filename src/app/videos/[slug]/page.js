@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '../../../components/JsonLd.jsx';
 import { comparisons, getVideo, guides, tools, videos } from '../../../lib/site-data.mjs';
-import { breadcrumbJsonLd, pageMetadata, videoJsonLd } from '../../../lib/seo.mjs';
+import { breadcrumbJsonLd, pageMetadata, videoJsonLd, videoMetaDescription, videoMetaTitle } from '../../../lib/seo.mjs';
 
 const CHATGPT_VIDEO_SLUG = 'chatgpt-3min-guide';
 const CLAUDE_VIDEO_SLUG = 'claude-user-fit-video';
@@ -1663,8 +1663,8 @@ export async function generateMetadata({ params }) {
 
   const content = getVideoContent(video);
   return pageMetadata({
-    title: content.title,
-    description: content.subtitle,
+    title: videoMetaTitle(content.title),
+    description: videoMetaDescription(content.title, content.subtitle),
     path: `/videos/${slug}`
   });
 }

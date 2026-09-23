@@ -106,6 +106,8 @@
   letter-spacing: -0.04em;
 }
 
+.mobileOnlyBreak { display: none; }
+
 .heroSearchGroup { margin-top: 30px; }
 
 .heroDescription {
@@ -514,6 +516,7 @@
   .heroContent { transform: translateY(-16px); }
   .heroEyebrow { margin-bottom: 18px; font-size: 13px; }
   .heroContent h1 { font-size: clamp(36px, 10vw, 40px); line-height: 1.04; }
+  .mobileOnlyBreak { display: block; }
   .heroSearchGroup { margin-top: 30px; }
   .heroDescription { font-size: 16px; }
   .heroSearch {

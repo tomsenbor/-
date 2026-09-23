@@ -70,14 +70,15 @@ export function getLifecycleLabel(status) {
 export function getModelStats(models, vendors) {
   const reviewedCount = models.filter((model) => Boolean(model.lastVerifiedAt)).length;
   const pendingFieldCount = models.reduce((sum, model) => sum + Object.values(model).filter((value) => value?.status === 'needs-review').length, 0);
+  const updatedAt = models.map((model) => model.lastVerifiedAt).filter(Boolean).sort().at(-1) || null;
   return {
     modelCount: models.length,
     vendorCount: new Set(models.map((model) => model.vendorSlug)).size,
     familyCount: new Set(models.map((model) => model.family)).size,
     reviewedCount,
     pendingCount: pendingFieldCount,
-    staleCount: models.filter((model) => model.nextReviewAt < '2026-07-22').length,
-    updatedAt: models.map((model) => model.lastVerifiedAt).filter(Boolean).sort().at(-1) || null
+    staleCount: models.filter((model) => updatedAt && model.nextReviewAt < updatedAt).length,
+    updatedAt
   };
 }
 

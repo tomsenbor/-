@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { pageMetadata } from '../../lib/seo.mjs';
+import { pageMetadata, PRIVACY_META_DESCRIPTION } from '../../lib/seo.mjs';
 
-export const metadata = pageMetadata({ title: '隐私政策', path: '/privacy' });
+export const metadata = pageMetadata({ title: '隐私政策', description: PRIVACY_META_DESCRIPTION, path: '/privacy' });
 
 export default function PrivacyPage() {
   return (

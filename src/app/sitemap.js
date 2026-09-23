@@ -3,6 +3,7 @@ import {
   getGuideCategoryUpdatedAt,
   guideCategories,
   guideCategoryRoutes,
+  guideRoutes,
   guides
 } from '../lib/guide-content.mjs';
 import { toolCategoryRoutes, toolRoutes } from '../lib/tool-content.mjs';
@@ -22,6 +23,7 @@ const categoryUpdatedAtByRoute = new Map(
 export default function sitemap() {
   const routes = [...new Set([
     ...getAllRoutes(),
+    ...guideRoutes,
     ...guideCategoryRoutes,
     ...toolCategoryRoutes,
     ...toolRoutes,

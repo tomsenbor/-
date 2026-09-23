@@ -106,7 +106,7 @@ test('sitemap consumes every generated model route without a compare route', asy
   assert.equal(existsSync(fileURLToPath(new URL('../src/app/ai-models/compare', import.meta.url))), false);
   assert.ok(modelRoutes.every((route) => !route.startsWith('/ai-models/compare')));
   assert.ok(modelRoutes.includes('/ai-models/kimi-k3'));
-  assert.equal(modelRoutes.filter((route) => route.startsWith('/ai-models/')).length, 31);
+  assert.equal(modelRoutes.filter((route) => route.startsWith('/ai-models/')).length, 33);
 });
 
 const detailFilesExist = [detailPageUrl, detailStylesUrl].every((url) => existsSync(fileURLToPath(url)));
@@ -160,7 +160,7 @@ test('detail pages separate public benchmarks from editorial guidance without fa
 test('three featured detail records are explicit and the other records keep the safe template', async () => {
   const { featuredDetailSlugs, getModelBySlug } = await import('../src/lib/model-content.mjs');
 
-  assert.deepEqual(featuredDetailSlugs, ['gpt-5-6-sol', 'claude-sonnet-5', 'gemini-3-1-pro-preview']);
+  assert.deepEqual(featuredDetailSlugs, ['gpt-6-astra', 'claude-opus-5-5', 'gemini-3-1-pro-preview']);
   assert.ok(featuredDetailSlugs.every((slug) => getModelBySlug(slug)?.detailLevel === 'featured'));
   assert.equal(aiModels.filter((model) => model.detailLevel === 'standard').length, aiModels.length - featuredDetailSlugs.length);
 });

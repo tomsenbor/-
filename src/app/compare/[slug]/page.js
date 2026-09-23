@@ -6,7 +6,7 @@ import {
   comparisons,
   getComparison
 } from '../../../lib/site-data.mjs';
-import { breadcrumbJsonLd, pageMetadata } from '../../../lib/seo.mjs';
+import { breadcrumbJsonLd, comparisonMetaDescription, pageMetadata } from '../../../lib/seo.mjs';
 import styles from './page.module.css';
 
 export function generateStaticParams() {
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
 
   return pageMetadata({
     title: titleMap[slug] || comparison.title,
-    description: descriptionMap[slug] || comparison.summary,
+    description: descriptionMap[slug] || comparisonMetaDescription(comparison),
     path: `/compare/${comparison.slug}`
   });
 }

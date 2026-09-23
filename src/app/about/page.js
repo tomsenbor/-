@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { pageMetadata } from '../../lib/seo.mjs';
+import { ABOUT_META_DESCRIPTION, pageMetadata } from '../../lib/seo.mjs';
 
-export const metadata = pageMetadata({ title: '关于我们', path: '/about' });
+export const metadata = pageMetadata({ title: '关于我们', description: ABOUT_META_DESCRIPTION, path: '/about' });
 
 export default function AboutPage() {
   return (

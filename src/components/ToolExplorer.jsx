@@ -250,7 +250,7 @@ export default function ToolExplorer({ tools, categories, tasks, featuredTools, 
         <div className={styles.heroContent}>
           <div className={styles.heroHeadingGroup}>
             <p className={styles.heroEyebrow}>AI 工具探索中心</p>
-            <h1 id="ai-tools-title">探索适合你的 AI 工具</h1>
+            <h1 id="ai-tools-title">探索适合你的<br className={styles.mobileOnlyBreak} /> AI 工具</h1>
           </div>
 
           <div className={styles.heroSearchGroup}>

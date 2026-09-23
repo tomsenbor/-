@@ -360,6 +360,15 @@
   border-collapse: collapse;
 }
 
+.benchmarkTable caption {
+  padding: 12px 14px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  background: #fff;
+}
+
 .benchmarkTable th,
 .benchmarkTable td {
   padding: 12px 14px;

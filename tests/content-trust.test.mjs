@@ -128,7 +128,7 @@ test('methodology page discloses sources, dimensions, updates, scoring, and coop
     '官方未公开',
     '价格与生命周期',
     '上下文与最大输出',
-    '2026-08-04',
+    '2026-09-23',
     '工具信息来源',
     '测试维度',
     '功能能力',

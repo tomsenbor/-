@@ -9,7 +9,7 @@ import {
   getCategory
 } from '../../../lib/site-data.mjs';
 import { getTool, getToolRelations, tools } from '../../../lib/tool-content.mjs';
-import { breadcrumbJsonLd, pageMetadata } from '../../../lib/seo.mjs';
+import { breadcrumbJsonLd, pageMetadata, toolMetaDescription } from '../../../lib/seo.mjs';
 
 const chatgptDetailTitle = 'ChatGPT AI 助手评测与教程';
 const chatgptDetailDescription =
@@ -144,7 +144,7 @@ export async function generateMetadata({ params }) {
   const isChatGPT = tool.slug === 'chatgpt';
   return pageMetadata({
     title: isChatGPT ? chatgptSeo.title : `${tool.name} 工具评测与教程`,
-    description: isChatGPT ? chatgptSeo.description : tool.summary,
+    description: isChatGPT ? chatgptSeo.description : toolMetaDescription(tool),
     path: `/ai-tools/${tool.slug}`
   });
 }
@@ -912,7 +912,7 @@ export default async function ToolDetailPage({ params }) {
     <article className="doc-page-shell site-page-container tool-detail-page ai-tool-detail-page">
       <JsonLd data={breadcrumbJsonLd([
         { name: '首页', href: '/' },
-    { name: 'AI工具库', href: '/tools' },
+        { name: 'AI工具库', href: '/ai-tools' },
         { name: tool.name, href: `/ai-tools/${tool.slug}` }
       ])} />
 

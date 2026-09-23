@@ -46,6 +46,10 @@ test('detail page renders all required official fields with field-level source l
   assert.match(detail, /source\.url/);
   assert.match(detail, /数据状态/);
   assert.match(detail, /核查日期/);
+  assert.match(detail, /processingTierLabels/);
+  assert.match(detail, /GPT-6 分层价格/);
+  assert.match(detail, /缓存写入/);
+  assert.match(detail, /Fast mode/);
   assert.match(styles, /\.factValue/);
   assert.match(styles, /\.benchmarkTable[^}]*overflow-x:\s*auto/s);
 });

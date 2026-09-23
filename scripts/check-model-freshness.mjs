@@ -18,11 +18,16 @@ export function checkModelFreshness(models = allAiModels, { asOf = new Date().to
       warnings.push(`${model.slug}: nextReviewAt ${model.nextReviewAt} 已过期`);
     }
     const officialModelIdIsPublished = typeof model.officialModelId === 'string' && model.officialModelId.trim();
-    const officialModelIdIsUnpublished = model.officialModelId?.status === 'unpublished'
+    const officialModelIdIsVerifiedFact = model.officialModelId?.status === 'verified'
+      && typeof model.officialModelId.value === 'string'
+      && model.officialModelId.value.trim()
+      && model.officialModelId.sourceId
+      && model.officialModelId.verifiedAt;
+    const officialModelIdIsUnpublished = ['unpublished', 'official-unpublished'].includes(model.officialModelId?.status)
       && model.officialModelId.value === null
       && model.officialModelId.sourceId
       && model.officialModelId.verifiedAt;
-    if (!officialModelIdIsPublished && !officialModelIdIsUnpublished) errors.push(`${model.slug}: officialModelId 缺少已发布值或可追溯的 unpublished 状态`);
+    if (!officialModelIdIsPublished && !officialModelIdIsVerifiedFact && !officialModelIdIsUnpublished) errors.push(`${model.slug}: officialModelId 缺少已发布值或可追溯的 unpublished 状态`);
     if (!model.sourceIds.length) errors.push(`${model.slug}: 没有官方来源`);
     for (const sourceId of model.sourceIds) if (!modelSourceById.has(sourceId)) errors.push(`${model.slug}: sourceId ${sourceId} 不存在`);
     if (model.lifecycleStatus === 'deprecated' && !model.deprecationSourceId) errors.push(`${model.slug}: deprecated 缺少弃用来源`);

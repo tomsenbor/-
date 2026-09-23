@@ -12,7 +12,7 @@ import styles from './ai-tools.module.css';
 
 const pageTitle = '全球 AI 工具库';
 const pageDescription =
-  '探索100+精选AI工具，按聊天、写作、图片、视频、编程和办公任务筛选，查看工具能力、适用场景、平台、定价说明及相关教程。';
+  '探索100+精选AI工具，按聊天、写作、图片、视频、编程和办公任务筛选，查看工具能力、适用场景、平台、定价说明及相关教程，按实际需求找到合适的工具并开始体验。';
 
 export const metadata = pageMetadata({
   title: pageTitle,

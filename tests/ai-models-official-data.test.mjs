@@ -31,7 +31,7 @@ test('official model data and source registries exist', () => {
 
 test('current catalog contains the official-confirmed unique models and retains ten vendor entry cards', { skip: !dataModule }, () => {
   const { currentAiModels, modelVendors } = dataModule;
-  assert.equal(currentAiModels.length, 31);
+  assert.equal(currentAiModels.length, 33);
   assert.equal(modelVendors.length, 10);
   assert.equal(new Set(currentAiModels.map((model) => model.slug)).size, currentAiModels.length);
   assert.equal(new Set(currentAiModels.map((model) => model.vendorSlug)).size, 10);
@@ -42,9 +42,13 @@ test('every model exposes the publishable schema and an official ID state', { sk
     for (const key of requiredModelKeys) assert.ok(key in model, `${model.slug} missing ${key}`);
     if (typeof model.officialModelId === 'string') {
       assert.ok(model.officialModelId.trim(), `${model.slug} officialModelId must not be empty`);
-    } else {
+    } else if (['unpublished', 'official-unpublished'].includes(model.officialModelId.status)) {
       assert.equal(model.officialModelId.value, null);
-      assert.equal(model.officialModelId.status, 'unpublished');
+      assert.ok(model.officialModelId.sourceId);
+      assert.match(model.officialModelId.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
+    } else {
+      assert.equal(model.officialModelId.status, 'verified');
+      assert.ok(model.officialModelId.value);
       assert.ok(model.officialModelId.sourceId);
       assert.match(model.officialModelId.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
     }
@@ -89,7 +93,7 @@ test('field review records distinguish manual and cross-checked verification wit
     }
     assert.ok(['manual', 'cross-checked'].includes(model.pricing.verificationMethod), `${model.slug} pricing has invalid verification method`);
   }
-  assert.equal(pendingReviewCount, 3);
+  assert.equal(pendingReviewCount, 5);
 });
 
 test('all registered sources use an allowed official host', { skip: !sourceModule }, () => {
@@ -100,12 +104,13 @@ test('all registered sources use an allowed official host', { skip: !sourceModul
   }
 });
 
-test('manual source review metadata records the actual 2026-08-05 verification', { skip: !sourceModule }, () => {
+test('manual source review metadata records each source actual verification date', { skip: !sourceModule }, () => {
   assert.equal(sourceModule.MODEL_AUDIT_DATE, '2026-08-05');
   for (const source of sourceModule.modelSources) {
     assert.equal(source.verificationStatus, 'verified', `${source.id} should record completed manual review`);
     assert.ok(['manual', 'cross-checked'].includes(source.verificationMethod), `${source.id} has invalid verification method`);
-    assert.equal(source.verifiedAt, '2026-08-05', `${source.id} should use the actual review date`);
+    assert.match(source.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, `${source.id} should use its actual review date`);
+    assert.equal(source.accessedAt, source.verifiedAt, `${source.id} access and review dates should match`);
     assert.ok(source.pageTitle?.trim(), `${source.id} should record the reviewed page title`);
     assert.ok(source.finalUrl?.trim(), `${source.id} should record the reviewed final URL`);
     assert.equal(sourceModule.isAllowedOfficialSource(source.finalUrl), true, `${source.id} final URL should remain official`);
@@ -169,7 +174,7 @@ test('model routes are generated only from actual detail records and exclude com
 test('data transparency statistics are derived from fields', { skip: !dataModule }, () => {
   const stats = dataModule.getModelDataStats(dataModule.currentAiModels, dataModule.modelSources);
   assert.equal(stats.currentModelCount, dataModule.currentAiModels.length);
-  assert.equal(stats.verifiedModelCount, dataModule.currentAiModels.length);
+  assert.equal(stats.verifiedModelCount, dataModule.currentAiModels.filter((model) => model.lastVerifiedAt === stats.updatedAt).length);
   assert.ok(stats.verifiedFieldCount > 0);
   assert.ok(stats.officialUnpublishedFieldCount >= 0);
   assert.ok(stats.sourceCount > 0);
@@ -189,12 +194,12 @@ test('official benchmark records cannot become an aggregate score', { skip: !dat
 });
 
 test('explorer formats verified facts and official price tiers without inventing values', { skip: !dataModule }, () => {
-  const sol = dataModule.getModelBySlug('gpt-5-6-sol');
+  const sol = dataModule.getModelBySlug('gpt-6-sol');
   assert.equal(explorerModule.formatModelFact(sol.contextWindow), '1.05M tokens');
   assert.equal(explorerModule.formatModelFact(sol.maxOutputTokens), '128K tokens');
-  assert.equal(explorerModule.formatStandardPrice(sol.pricing, 'input'), '$5 / 1M tokens');
-  assert.equal(explorerModule.formatStandardPrice(sol.pricing, 'output'), '$30 / 1M tokens');
-  assert.equal(explorerModule.formatModelFact(dataModule.getModelBySlug('gemini-3-6-flash').contextWindow), '1.05M tokens');
+  assert.equal(explorerModule.formatStandardPrice(sol.pricing, 'input'), '$2 / 1M tokens');
+  assert.equal(explorerModule.formatStandardPrice(sol.pricing, 'output'), '$10 / 1M tokens');
+  assert.equal(explorerModule.formatModelFact(dataModule.getModelBySlug('gemini-3-8-flash').contextWindow), '1.05M tokens');
   const kimi = dataModule.getModelBySlug('kimi-k3');
   assert.equal(explorerModule.formatModelFact(kimi.contextWindow), '1M tokens');
   assert.equal(explorerModule.formatModelFact(kimi.parameterCount), '2.8T 参数');

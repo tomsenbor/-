@@ -6,6 +6,31 @@ import {
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aixiaolvtools.com';
 export const SITE_URL = configuredSiteUrl.replace(/\/$/, '');
+
+export const citationTargets = [
+  {
+    id: 'ai-tools',
+    label: '全球 AI 工具库｜AI效率工具库',
+    path: '/ai-tools'
+  },
+  {
+    id: 'ai-models',
+    label: 'AI 模型库｜AI效率工具库',
+    path: '/ai-models'
+  },
+  {
+    id: 'methodology',
+    label: 'AI 工具与模型数据方法论｜AI效率工具库',
+    path: '/methodology'
+  }
+].map((target) => {
+  const url = `${SITE_URL}${target.path}`;
+  return {
+    ...target,
+    url,
+    html: `<a href="${url}">${target.label}</a>`
+  };
+});
 export const SITE_NAME = 'AI效率工具库';
 export const SITE_DESCRIPTION =
   '面向中文用户的全球 AI 工具教程、评测、对比、免费视频解说和效率模板下载网站。';

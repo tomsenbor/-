@@ -1,0 +1,160 @@
+.directory {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 48px;
+  padding: 28px;
+  border: 1px solid #e5eaf0;
+  border-radius: 24px;
+  background: #f8fafc;
+}
+
+.heading p {
+  margin: 0 0 8px;
+  color: #087f89;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.heading h2 {
+  margin: 0;
+  color: #101828;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.heading span {
+  display: block;
+  max-width: 720px;
+  margin-top: 10px;
+  color: #667085;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.link {
+  display: grid;
+  min-width: 0;
+  min-height: 118px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #e5eaf0;
+  border-radius: 16px;
+  color: #101828;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: rgba(8, 127, 137, 0.48);
+  box-shadow: 0 12px 26px rgba(16, 24, 40, 0.07);
+  transform: translateY(-2px);
+}
+
+.link:focus-visible {
+  outline: 3px solid rgba(54, 215, 232, 0.24);
+  outline-offset: 2px;
+}
+
+.linkCopy {
+  min-width: 0;
+}
+
+.link strong,
+.link small {
+  display: block;
+}
+
+.link strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.link small {
+  margin-top: 7px;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.link em {
+  color: #087f89;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.arrow {
+  align-self: end;
+  color: #087f89;
+  font-weight: 800;
+}
+
+.compact {
+  margin-top: 56px;
+  margin-bottom: 0;
+  background: #fff;
+}
+
+.compact .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.compact .link {
+  min-height: 58px;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.compact .arrow {
+  align-self: center;
+}
+
+@media (max-width: 900px) {
+  .grid,
+  .compact .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .directory {
+    gap: 18px;
+    margin-bottom: 32px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .grid,
+  .compact .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .link {
+    min-height: 0;
+  }
+
+  .compact {
+    margin-top: 40px;
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

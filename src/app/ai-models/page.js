@@ -13,7 +13,7 @@ import { buildCanonicalUrl, faqJsonLd, pageMetadata } from '../../lib/seo.mjs';
 import styles from './ai-models.module.css';
 
 const pageTitle = '全球 AI 模型库';
-const pageDescription = `按模型厂商、家族、任务、生命周期和官方价格探索 ${aiModels.length} 个当前 AI 模型，并查看字段级官方来源。`;
+const pageDescription = `按模型厂商、家族、任务、生命周期和官方价格探索 ${aiModels.length} 个当前 AI 模型，查看字段级官方来源、已核实参数与数据状态，按实际任务发现候选模型并辅助选型。`;
 
 export const metadata = pageMetadata({
   title: pageTitle,

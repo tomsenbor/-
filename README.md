@@ -2,6 +2,13 @@
 
 中文 AI 工具教程网站和视频解说频道项目，基于 Next.js + Tailwind CSS，使用 Docker Compose 部署，服务端口固定为 `3001`。
 
+在线访问：[AI效率工具库](https://aixiaolvtools.com/)
+
+- [全球 AI 工具库](https://aixiaolvtools.com/ai-tools)
+- [AI 模型库](https://aixiaolvtools.com/ai-models)
+- [AI 工具教程](https://aixiaolvtools.com/guides)
+- [数据来源与评测方法](https://aixiaolvtools.com/methodology)
+
 ## 功能范围
 
 - 首页、AI工具库、工具详情、分类页、教程列表、教程详情、工具对比、视频解说、免费AI工具合集、模板下载、关于、联系、隐私政策。

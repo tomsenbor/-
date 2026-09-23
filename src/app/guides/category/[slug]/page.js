@@ -8,7 +8,7 @@ import {
   guideCategories
 } from '../../../../lib/guide-content.mjs';
 import { SITE_URL } from '../../../../lib/site-data.mjs';
-import { breadcrumbJsonLd, pageMetadata } from '../../../../lib/seo.mjs';
+import { breadcrumbJsonLd, guideCategoryMetaDescription, pageMetadata } from '../../../../lib/seo.mjs';
 
 export function generateStaticParams() {
   return guideCategories.map((category) => ({ slug: category.slug }));
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
 
   return pageMetadata({
     title: `${category.name}教程`,
-    description: category.description,
+    description: guideCategoryMetaDescription(category),
     path: `/guides/category/${category.slug}`
   });
 }

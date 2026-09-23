@@ -15,7 +15,7 @@ export const MODEL_UNKNOWN = Object.freeze({
   official: '以官方最新文档为准'
 });
 
-export const MODEL_DATASET_UPDATED_AT = '2026-07-22';
+export const MODEL_DATASET_UPDATED_AT = getModelDataStats(currentAiModels).updatedAt;
 
 export const modelTasks = [
   { id: 'reasoning', name: '推理推荐', description: '适合需要分步分析、问题拆解和复杂判断的任务。' },
@@ -47,7 +47,7 @@ export const modelFaqs = [
 ];
 
 export const aiModels = currentAiModels;
-export const featuredDetailSlugs = ['gpt-5-6-sol', 'claude-sonnet-5', 'gemini-3-1-pro-preview'];
+export const featuredDetailSlugs = ['gpt-6-astra', 'claude-opus-5-5', 'gemini-3-1-pro-preview'];
 
 export {
   allAiModels,
