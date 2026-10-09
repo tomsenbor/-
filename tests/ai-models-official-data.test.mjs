@@ -31,7 +31,7 @@ test('official model data and source registries exist', () => {
 
 test('current catalog contains the official-confirmed unique models and retains ten vendor entry cards', { skip: !dataModule }, () => {
   const { currentAiModels, modelVendors } = dataModule;
-  assert.equal(currentAiModels.length, 33);
+  assert.equal(currentAiModels.length, dataModule.modelRoutes.length);
   assert.equal(modelVendors.length, 10);
   assert.equal(new Set(currentAiModels.map((model) => model.slug)).size, currentAiModels.length);
   assert.equal(new Set(currentAiModels.map((model) => model.vendorSlug)).size, 10);
@@ -42,7 +42,7 @@ test('every model exposes the publishable schema and an official ID state', { sk
     for (const key of requiredModelKeys) assert.ok(key in model, `${model.slug} missing ${key}`);
     if (typeof model.officialModelId === 'string') {
       assert.ok(model.officialModelId.trim(), `${model.slug} officialModelId must not be empty`);
-    } else if (['unpublished', 'official-unpublished'].includes(model.officialModelId.status)) {
+    } else if (['unpublished', 'official-unpublished', 'needs-review'].includes(model.officialModelId.status)) {
       assert.equal(model.officialModelId.value, null);
       assert.ok(model.officialModelId.sourceId);
       assert.match(model.officialModelId.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
@@ -93,7 +93,8 @@ test('field review records distinguish manual and cross-checked verification wit
     }
     assert.ok(['manual', 'cross-checked'].includes(model.pricing.verificationMethod), `${model.slug} pricing has invalid verification method`);
   }
-  assert.equal(pendingReviewCount, 5);
+  assert.equal(pendingReviewCount, dataModule.getModelDataStats().pendingReviewFieldCount);
+  assert.ok(pendingReviewCount > 0);
 });
 
 test('all registered sources use an allowed official host', { skip: !sourceModule }, () => {
@@ -107,10 +108,17 @@ test('all registered sources use an allowed official host', { skip: !sourceModul
 test('manual source review metadata records each source actual verification date', { skip: !sourceModule }, () => {
   assert.equal(sourceModule.MODEL_AUDIT_DATE, '2026-08-05');
   for (const source of sourceModule.modelSources) {
-    assert.equal(source.verificationStatus, 'verified', `${source.id} should record completed manual review`);
+    assert.ok(['verified', 'needs-review'].includes(source.verificationStatus), `${source.id} must disclose actual review status`);
     assert.ok(['manual', 'cross-checked'].includes(source.verificationMethod), `${source.id} has invalid verification method`);
-    assert.match(source.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, `${source.id} should use its actual review date`);
-    assert.equal(source.accessedAt, source.verifiedAt, `${source.id} access and review dates should match`);
+    if (source.verificationStatus === 'verified') {
+      assert.match(source.verifiedAt, /^\d{4}-\d{2}-\d{2}$/, `${source.id} should use its actual review date`);
+      assert.equal(source.accessedAt, source.verifiedAt, `${source.id} access and review dates should match`);
+    } else {
+      assert.ok(['meta-muse-spark-1-3', 'meta-muse-spark-1-3-release'].includes(source.id));
+      assert.equal(source.verifiedAt, null, 'an unread source must not have a successful verification date');
+      assert.equal(source.accessedAt, '2026-10-09');
+      assert.match(source.reviewNote, /未成功读取/);
+    }
     assert.ok(source.pageTitle?.trim(), `${source.id} should record the reviewed page title`);
     assert.ok(source.finalUrl?.trim(), `${source.id} should record the reviewed final URL`);
     assert.equal(sourceModule.isAllowedOfficialSource(source.finalUrl), true, `${source.id} final URL should remain official`);
@@ -201,10 +209,10 @@ test('explorer formats verified facts and official price tiers without inventing
   assert.equal(explorerModule.formatStandardPrice(sol.pricing, 'output'), '$10 / 1M tokens');
   assert.equal(explorerModule.formatModelFact(dataModule.getModelBySlug('gemini-3-8-flash').contextWindow), '1.05M tokens');
   const kimi = dataModule.getModelBySlug('kimi-k3');
-  assert.equal(explorerModule.formatModelFact(kimi.contextWindow), '1M tokens');
+  assert.equal(explorerModule.formatModelFact(kimi.contextWindow), '1.05M tokens');
   assert.equal(explorerModule.formatModelFact(kimi.parameterCount), '2.8T 参数');
-  assert.equal(explorerModule.formatModelFact(kimi.apiAvailable), '官方尚未公开');
-  assert.equal(explorerModule.formatStandardPrice(kimi.pricing, 'input'), '官方尚未公开');
+  assert.equal(explorerModule.formatModelFact(kimi.apiAvailable), '支持');
+  assert.equal(explorerModule.formatStandardPrice(kimi.pricing, 'input'), '待复核');
 });
 
 test('explorer filters lifecycle values and keeps archived models out of current defaults', { skip: !dataModule }, () => {

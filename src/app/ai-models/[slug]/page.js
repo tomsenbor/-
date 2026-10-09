@@ -13,8 +13,15 @@ import {
   formatModelFact,
   formatOfficialModelId,
   formatStandardPrice,
+  formatPricingAmount,
+  formatPriceVariant,
+  formatLongContextPrice,
+  formatSourceReviewStatus,
   getOfficialModelIdValue,
-  getLifecycleLabel
+  getLifecycleLabel,
+  getModelFactReview,
+  getPricingTierReview,
+  getModelReviewSummary
 } from '../../../lib/model-explorer.mjs';
 import { breadcrumbJsonLd, buildCanonicalUrl, modelMetaDescription, pageMetadata } from '../../../lib/seo.mjs';
 import styles from './page.module.css';
@@ -25,10 +32,6 @@ const sectionLinks = [
   ['benchmarks', '公开基准测试'], ['limits', '优点与限制'], ['versions', '版本差异'],
   ['related-models', '相关模型'], ['related-content', '相关工具与教程'], ['sources', '官方来源与核查记录']
 ];
-
-const factStatusLabel = (status) => ({
-  verified: '已核实', 'needs-review': '待复核', 'official-unpublished': '官方未公开', unpublished: '官方尚未公开', 'not-applicable': '不适用'
-})[status] || '待复核';
 
 function getVendor(model) {
   return modelVendors.find((vendor) => vendor.id === model.vendorSlug);
@@ -54,13 +57,14 @@ export async function generateMetadata({ params }) {
   });
 }
 
-function FactValue({ fact }) {
+function FactValue({ fact, field }) {
   const source = fact?.sourceId ? modelSourceById.get(fact.sourceId) : null;
+  const review = getModelFactReview(fact, field);
   return (
     <div className={styles.factValue}>
       <span>{formatModelFact(fact)}</span>
       <small>
-        数据状态：{factStatusLabel(fact?.status)}
+        数据状态：{review.label}
         {fact?.verifiedAt ? <> · 核查日期：{fact.verifiedAt}</> : null}
         {source ? <> · <a href={source.url} rel="noreferrer" target="_blank">官方来源</a></> : null}
       </small>
@@ -72,19 +76,19 @@ function FactValue({ fact }) {
 function DefinitionList({ items }) {
   return (
     <dl className={styles.definitionGrid}>
-      {items.map(([term, value]) => (
+      {items.map(([term, value, field]) => (
         <div className={styles.definitionItem} key={term}>
           <dt>{term}</dt>
-          <dd>{value && typeof value === 'object' && 'status' in value ? <FactValue fact={value} /> : value ?? '官方未公开'}</dd>
+          <dd>{value && typeof value === 'object' && 'status' in value ? <FactValue fact={value} field={field} /> : value ?? '官方未公开'}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-function PricingValue({ model, label, value, note = null }) {
-  const pricing = model.pricing;
+function PricingValue({ model, pricing = model.pricing, tier = 'standard', label, value, note = null }) {
   const source = pricing.sourceId ? modelSourceById.get(pricing.sourceId) : null;
+  const review = getPricingTierReview(pricing, tier);
   return (
     <div className={styles.definitionItem}>
       <dt>{label}</dt>
@@ -92,7 +96,8 @@ function PricingValue({ model, label, value, note = null }) {
         <div className={styles.factValue}>
           <span>{value}</span>
           <small>
-            数据状态：{factStatusLabel(pricing.status)} · 核查日期：{pricing.verifiedAt}
+            数据状态：{review.label}
+            {pricing.verifiedAt ? <> · 来源核查日期：{pricing.verifiedAt}</> : null}
             {source ? <> · <a href={source.url} rel="noreferrer" target="_blank">官方来源</a></> : null}
           </small>
           {note ? <em>{note}</em> : null}
@@ -102,9 +107,7 @@ function PricingValue({ model, label, value, note = null }) {
   );
 }
 
-const rawPrice = (pricing, value) => typeof value === 'number'
-  ? `${({ USD: '$', CNY: '¥', EUR: '€' })[pricing.currency] || `${pricing.currency} `}${value} / ${pricing.billingUnit}`
-  : factStatusLabel(pricing.status);
+const rawPrice = formatPricingAmount;
 
 const processingTierLabels = { standard: 'Standard', batch: 'Batch', flex: 'Flex', fast: 'Fast mode' };
 const contextLabels = { shortContext: '短上下文', longContext: '长上下文' };
@@ -118,7 +121,8 @@ export default async function AiModelDetailPage({ params }) {
   const model = getModelBySlug(slug);
   if (!model) notFound();
   const vendor = getVendor(model);
-  const taskNames = model.taskIds.map((taskId) => modelTasks.find((task) => task.id === taskId)?.name).filter(Boolean);
+  const taskNames = model.classificationStatus === 'needs-review' ? [] : model.taskIds.map((taskId) => modelTasks.find((task) => task.id === taskId)?.name).filter(Boolean);
+  const reviewSummary = getModelReviewSummary(model);
   const relatedModels = currentAiModels.filter((candidate) => candidate.slug !== model.slug && (
     candidate.vendorSlug === model.vendorSlug || candidate.familySlug === model.familySlug
   )).slice(0, 3);
@@ -127,9 +131,10 @@ export default async function AiModelDetailPage({ params }) {
   const replacement = model.replacementModelSlug ? getModelBySlug(model.replacementModelSlug) : null;
   const pricing = model.pricing;
   const officialModelIdValue = getOfficialModelIdValue(model.officialModelId);
-  const longContextValue = typeof pricing.longContext.threshold === 'number'
-    ? `超过 ${pricing.longContext.threshold.toLocaleString('en-US')} tokens：输入 ${rawPrice(pricing, pricing.longContext.input)}；缓存输入 ${rawPrice(pricing, pricing.longContext.cachedInput)}；输出 ${rawPrice(pricing, pricing.longContext.output)}`
-    : factStatusLabel(pricing.status);
+  const longContextValue = formatLongContextPrice(pricing);
+  const shortContextNote = typeof pricing.longContext.threshold === 'number'
+    ? `此档适用于输入不超过 ${pricing.longContext.threshold.toLocaleString('en-US')} tokens；超过阈值请查看长上下文价格。`
+    : null;
 
   const modelJsonLd = {
     '@context': 'https://schema.org', '@type': 'TechArticle',
@@ -162,6 +167,7 @@ export default async function AiModelDetailPage({ params }) {
               <div className={styles.statusRow}>
                 <span className={styles.statusBadge}>{getLifecycleLabel(model.lifecycleStatus)}</span>
                 <span>{model.verification.status}</span><span>最后核查：{model.lastVerifiedAt}</span><span>下次建议核查：{model.nextReviewAt}</span>
+                {reviewSummary.label ? <span>字段状态：{reviewSummary.label}</span> : null}
               </div>
             </div>
             <div className={styles.heroActions}>
@@ -177,10 +183,10 @@ export default async function AiModelDetailPage({ params }) {
           <section id="intro" className={styles.contentSection}>
             <p className={styles.sectionIndex}>01</p><h2>模型简介</h2><p>{model.summary}</p>
             <DefinitionList items={[
-              ['官方模型 ID', model.officialModelId], ['Aliases', model.officialAliases.length ? model.officialAliases.join(' · ') : '无公开 alias'],
-              ...(model.positioning ? [['官方定位', model.positioning]] : []),
+              ['官方模型 ID', model.officialModelId, 'officialModelId'], ['Aliases', model.officialAliases.length ? model.officialAliases.join(' · ') : '无公开 alias'],
+              ...(model.positioning ? [['官方定位', model.positioning, 'positioning']] : []),
               ['固定版本 ID', model.snapshotIds.length ? model.snapshotIds.join(' · ') : '官方未公开'], ['当前生命周期', getLifecycleLabel(model.lifecycleStatus)],
-              ['发布渠道', model.releaseChannel], ['数据可信度', model.verification.status], ['数据来源数量', String(model.sourceIds.length)]
+              ['发布渠道', model.releaseChannel === 'needs-review' ? '待复核' : model.releaseChannel], ['数据可信度', model.verification.status], ['数据来源数量', String(model.sourceIds.length)]
             ]} />
             <p className={styles.dataNotice}>该数据可能发生变化，请以每个字段标注的官方来源和核查日期为准。</p>
           </section>
@@ -188,25 +194,26 @@ export default async function AiModelDetailPage({ params }) {
           <section id="parameters" className={styles.contentSection}>
             <p className={styles.sectionIndex}>02</p><h2>基础参数</h2>
             <DefinitionList items={[
-              ['发布时间', model.releaseDate], ['知识截止日期', model.knowledgeCutoff], ['上下文窗口', model.contextWindow],
-              ['最大输出', model.maxOutputTokens], ['参数规模', model.parameterCount], ['激活参数规模', model.activeParameterCount]
+              ['发布时间', model.releaseDate, 'releaseDate'], ['知识截止日期', model.knowledgeCutoff, 'knowledgeCutoff'], ['上下文窗口', model.contextWindow, 'contextWindow'],
+              ['最大输出', model.maxOutputTokens, 'maxOutputTokens'], ['参数规模', model.parameterCount, 'parameterCount'], ['激活参数规模', model.activeParameterCount, 'activeParameterCount'],
+              ...(model.expertCount ? [['专家数量', model.expertCount, 'expertCount']] : [])
             ]} />
           </section>
 
           <section id="modalities" className={styles.contentSection}>
             <p className={styles.sectionIndex}>03</p><h2>支持模态</h2>
             <DefinitionList items={[
-              ['输入模态', model.inputModalities], ['输出模态', model.outputModalities], ['推理模式', model.reasoningModes], ['Reasoning effort', model.reasoningEffortLevels]
+              ['输入模态', model.inputModalities, 'inputModalities'], ['输出模态', model.outputModalities, 'outputModalities'], ['推理模式', model.reasoningModes, 'reasoningModes'], ['Reasoning effort', model.reasoningEffortLevels, 'reasoningEffortLevels']
             ]} />
           </section>
 
           <section id="capabilities" className={styles.contentSection}>
             <p className={styles.sectionIndex}>04</p><h2>能力与适用任务</h2>
-            <div className={styles.tagList}>{taskNames.map((task) => <span key={task}>{task}</span>)}</div>
+            <div className={styles.tagList}>{model.classificationStatus === 'needs-review' ? <span>任务分类待复核</span> : taskNames.map((task) => <span key={task}>{task}</span>)}</div>
             <DefinitionList items={[
-              ['Function Calling', model.functionCalling], ['工具调用', model.toolCalling], ['Structured Output', model.structuredOutput],
-              ['Web Search', model.webSearch], ['File Search', model.fileSearch], ['Computer Use', model.computerUse],
-              ['Code Execution', model.codeExecution], ['Prompt Caching', model.promptCaching], ['Batch API', model.batchApi], ['微调支持', model.fineTuning]
+              ['Function Calling', model.functionCalling, 'functionCalling'], ['工具调用', model.toolCalling, 'toolCalling'], ['Structured Output', model.structuredOutput, 'structuredOutput'],
+              ['Web Search', model.webSearch, 'webSearch'], ['File Search', model.fileSearch, 'fileSearch'], ['Computer Use', model.computerUse, 'computerUse'],
+              ['Code Execution', model.codeExecution, 'codeExecution'], ['Prompt Caching', model.promptCaching, 'promptCaching'], ['Batch API', model.batchApi, 'batchApi'], ['微调支持', model.fineTuning, 'fineTuning']
             ]} />
             <h3>官方推荐场景</h3>
             {model.recommendedScenarios.length ? <ul>{model.recommendedScenarios.map((item) => <li key={item}>{item}</li>)}</ul> : <EmptyState>当前官方资料未提供可直接结构化的统一场景清单。</EmptyState>}
@@ -216,20 +223,28 @@ export default async function AiModelDetailPage({ params }) {
           <section id="access" className={styles.contentSection}>
             <p className={styles.sectionIndex}>05</p><h2>API 和访问方式</h2>
             <DefinitionList items={[
-              ['API 接入方式', model.apiAvailable], ['网页可用性', model.webAvailable], ['开放权重', model.openWeights],
-              ['开放权重与许可证', model.license], ['本地部署要求', model.localDeployment], ['地区差异', model.regions]
+              ['API 接入方式', model.apiAvailable, 'apiAvailable'], ['网页可用性', model.webAvailable, 'webAvailable'], ['开放权重', model.openWeights, 'openWeights'],
+              ['开放权重与许可证', model.license, 'license'], ['本地部署要求', model.localDeployment, 'localDeployment'], ['地区差异', model.regions, 'regions'],
+              ...(model.accessMethods ? [['访问与部署方式', model.accessMethods, 'accessMethods']] : []),
+              ...(model.weightDownloadId ? [['官方权重下载 ID（非托管 API ID）', model.weightDownloadId, 'weightDownloadId']] : [])
             ]} />
           </section>
 
           <section id="pricing" className={styles.contentSection}>
             <p className={styles.sectionIndex}>06</p><h2>价格</h2>
             <dl className={styles.definitionGrid}>
-              <PricingValue model={model} label="标准价格" value={`输入 ${formatStandardPrice(pricing, 'input')} · 输出 ${formatStandardPrice(pricing, 'output')}`} />
-              <PricingValue model={model} label="缓存价格" value={rawPrice(pricing, pricing.standard.cachedInput)} />
-              <PricingValue model={model} label="Batch 价格" value={`输入 ${rawPrice(pricing, pricing.batch.input)} · 输出 ${rawPrice(pricing, pricing.batch.output)}`} />
-              <PricingValue model={model} label="长上下文价格" value={longContextValue} />
-              <PricingValue model={model} label="Fast mode / Priority 价格" value={`输入 ${rawPrice(pricing, pricing.priority.input)} · 输出 ${rawPrice(pricing, pricing.priority.output)}`} />
-              <PricingValue model={model} label="地区与币种" value={`${pricing.region || '官方未公开'} · ${pricing.currency || '官方未公开'}`} note={pricing.note} />
+              <PricingValue model={model} tier="standard" label="标准价格" value={`输入 ${formatStandardPrice(pricing, 'input')} · 输出 ${formatStandardPrice(pricing, 'output')}`} />
+              <PricingValue model={model} tier="cachedInput" label="缓存价格" value={rawPrice(pricing, pricing.standard.cachedInput)} note={shortContextNote} />
+              <PricingValue model={model} tier="batch" label="Batch 价格" value={`输入 ${rawPrice(pricing, pricing.batch.input)} · 输出 ${rawPrice(pricing, pricing.batch.output)}`} note={shortContextNote} />
+              <PricingValue model={model} tier="longContext" label="长上下文价格" value={longContextValue} />
+              <PricingValue model={model} tier="priority" label="Fast mode / Priority 价格" value={`输入 ${rawPrice(pricing, pricing.priority.input)} · 输出 ${rawPrice(pricing, pricing.priority.output)}`} />
+              <PricingValue model={model} tier="region" label="地区与币种" value={`${pricing.region || '官方未公开'} · ${pricing.currency || '官方未公开'}`} note={pricing.note} />
+              {pricing.cacheWrites ? <PricingValue model={model} tier="cacheWrites" label="缓存写入价格" value={`5分钟 ${rawPrice(pricing, pricing.cacheWrites.fiveMinutes)} · 1小时 ${rawPrice(pricing, pricing.cacheWrites.oneHour)}`} note={shortContextNote} /> : null}
+              {pricing.explicitCaching ? <PricingValue model={model} tier="explicitCaching" label="显式缓存价格" value={`创建 ${rawPrice(pricing, pricing.explicitCaching.creation)} · 命中 ${rawPrice(pricing, pricing.explicitCaching.read)}`} note={shortContextNote} /> : null}
+              {pricing.variants?.map(variant => <PricingValue key={variant.id} model={model} pricing={variant} tier="variant"
+                label={variant.label} value={formatPriceVariant(variant)} note={[variant.condition, variant.region,
+                    variant.effectiveFrom ? `生效：${variant.effectiveFrom}` : null,
+                    variant.effectiveUntil ? `截至：${variant.effectiveUntil}` : null, variant.note].filter(Boolean).join(' · ')} />)}
             </dl>
             {pricing.processingTiers ? (
               <div className={styles.benchmarkTable}>
@@ -269,7 +284,7 @@ export default async function AiModelDetailPage({ params }) {
             <DefinitionList items={[
               ['版本关系', model.versionRelations.length ? model.versionRelations.join(' · ') : '官方未公开'],
               ['弃用和替代信息', replacement ? `建议替代为 ${replacement.name}` : ['deprecated', 'retired'].includes(model.lifecycleStatus) ? '官方未提供有效替代模型' : '当前模型未标记弃用'],
-              ['弃用日期', model.deprecationDate], ['停止服务日期', model.shutdownDate]
+              ['弃用日期', model.deprecationDate, 'deprecationDate'], ['停止服务日期', model.shutdownDate, 'shutdownDate']
             ]} />
           </section>
 
@@ -294,7 +309,7 @@ export default async function AiModelDetailPage({ params }) {
 
           <section id="sources" className={styles.contentSection}>
             <p className={styles.sectionIndex}>12</p><h2>官方来源与核查记录</h2>
-            <ul className={styles.sourceList}>{model.sources.map((source) => <li key={source.id}><a href={source.url} rel="noreferrer" target="_blank">{source.title}</a><span>{source.kind} · 访问 {source.accessedAt} · {source.crossChecked ? '已交叉核对' : '单页核对'}</span></li>)}</ul>
+            <ul className={styles.sourceList}>{model.sources.map((source) => <li key={source.id}><a href={source.url} rel="noreferrer" target="_blank">{source.title}</a><span>{source.kind} · 访问 {source.accessedAt} · {formatSourceReviewStatus(source)}{source.verifiedAt ? ` · 核查 ${source.verifiedAt}` : ''}</span>{source.reviewNote ? <span>{source.reviewNote}</span> : null}</li>)}</ul>
             <h3>最后核查记录</h3>
             <p className={styles.supportingCopy}>最后核查日期：{model.lastVerifiedAt} · 下次建议核查日期：{model.nextReviewAt} · 数据来源数量：{model.sourceIds.length} · 数据可信度：{model.verification.status} · 模型生命周期：{getLifecycleLabel(model.lifecycleStatus)}</p>
           </section>

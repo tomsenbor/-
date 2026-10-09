@@ -7,7 +7,9 @@ import { MODEL_UNKNOWN } from '../lib/model-content.mjs';
 import {
   formatModelFact,
   formatStandardPrice,
-  getLifecycleLabel
+  getLifecycleLabel,
+  getModelPriceFilterOptions,
+  getModelReviewSummary
 } from '../lib/model-explorer.mjs';
 import styles from '../app/ai-models/ai-models.module.css';
 
@@ -19,7 +21,7 @@ const filterLabels = {
   lifecycleStatus: '生命周期', priceBucket: '价格状态', releaseBucket: '发布时间', verificationStatus: '核查状态'
 };
 const sortOptions = [
-  ['recommended', '推荐'], ['latest', '最新发布'], ['verified', '最近核查'], ['context', '上下文长度'], ['price', '价格区间']
+  ['recommended', '推荐'], ['latest', '最新发布'], ['verified', '最近核查'], ['context', '上下文长度'], ['price', '价格（按币种分组）']
 ];
 
 function uniqueValues(values) {
@@ -63,10 +65,11 @@ function FilterFields({ filters, options, onFilterChange, includeMore = false })
   );
 }
 
-function ModelCard({ model, vendor, comparisonSlugs, onToggleComparison }) {
+function ModelCard({ model, vendor, comparisonSlugs, onToggleComparison, reviewAsOf }) {
   const isCompared = comparisonSlugs.includes(model.slug);
   const limitReached = comparisonSlugs.length >= 4 && !isCompared;
   const lastChecked = model.verification.checkedAt || MODEL_UNKNOWN.pending;
+  const reviewSummary = getModelReviewSummary(model, { asOf: reviewAsOf });
 
   return (
     <article className={`${styles.modelCard} ${isCompared ? styles.modelCardCompared : ''}`}>
@@ -93,7 +96,7 @@ function ModelCard({ model, vendor, comparisonSlugs, onToggleComparison }) {
         <div><dt>开放权重</dt><dd>{formatModelFact(model.openWeights)}</dd></div>
         <div><dt>标准输入价格</dt><dd>{formatStandardPrice(model.pricing, 'input')}</dd></div>
         <div><dt>标准输出价格</dt><dd>{formatStandardPrice(model.pricing, 'output')}</dd></div>
-        <div><dt>最后核查</dt><dd>{lastChecked}</dd></div>
+        <div><dt>最后核查</dt><dd>{lastChecked}{reviewSummary.label ? <small className={styles.fieldReviewSummary}>{reviewSummary.label}</small> : null}</dd></div>
       </dl>
 
       <div className={styles.modelActions}>
@@ -125,7 +128,8 @@ export default function ModelDatabase({
   onSortChange,
   onClearAll,
   comparisonSlugs,
-  onToggleComparison
+  onToggleComparison,
+  reviewAsOf
 }) {
   const [viewMode, setViewMode] = useState('cards');
   const [showMoreFilters, setShowMoreFilters] = useState(false);
@@ -138,9 +142,9 @@ export default function ModelDatabase({
     modalities: uniqueValues(allModels.flatMap((model) => [...(model.inputModalities.value || []), ...(model.outputModalities.value || [])])),
     api: [['true', 'API 可用'], ['false', '无官方 API']],
     weights: [['true', '开放权重'], ['false', '闭源']],
-    lifecycle: [['current', '当前模型'], ['stable', '稳定'], ['preview', '预览'], ['experimental', '实验'], ['open-weight', '开放权重'], ['deprecated', '已弃用'], ['retired', '已退役']],
+    lifecycle: [['current', '当前模型'], ['stable', '稳定'], ['preview', '预览'], ['experimental', '实验'], ['open-weight', '开放权重'], ['needs-review', '待复核'], ['deprecated', '已弃用'], ['retired', '已退役']],
     contexts: [['standard', '≤ 128K'], ['medium', '128K–500K'], ['long', '> 500K'], ['unknown', MODEL_UNKNOWN.unpublished]],
-    prices: [['low', '≤ 1 / 1M tokens'], ['medium', '1–3 / 1M tokens'], ['high', '> 3 / 1M tokens'], ['unknown', '待复核'], ['not-applicable', '不适用']],
+    prices: getModelPriceFilterOptions(allModels),
     releases: uniqueValues(allModels.map((model) => String(model.releaseDate.value || '').slice(0, 4)).filter(Boolean)),
     verification: uniqueValues(allModels.map((model) => model.verification.status))
   }), [allModels, vendors]);
@@ -232,6 +236,7 @@ export default function ModelDatabase({
               vendor={vendorsById.get(model.vendorSlug)}
               comparisonSlugs={comparisonSlugs}
               onToggleComparison={onToggleComparison}
+              reviewAsOf={reviewAsOf}
             />
           ))}
         </div>
@@ -249,6 +254,7 @@ export default function ModelDatabase({
                 const vendor = vendorsById.get(model.vendorSlug);
                 const isCompared = comparisonSlugs.includes(model.slug);
                 const limitReached = comparisonSlugs.length >= 4 && !isCompared;
+                const reviewSummary = getModelReviewSummary(model, { asOf: reviewAsOf });
                 return (
                   <tr key={model.slug}>
                     <td><Link href={`/ai-models/${model.slug}`}><ModelLogo model={model} vendor={vendor} frameSize={30} imageSize={22} className={styles.modelVendorLogoCompact} decorative /><strong>{model.name}</strong></Link></td>
@@ -264,7 +270,7 @@ export default function ModelDatabase({
                     <td>{formatStandardPrice(model.pricing, 'input')}</td>
                     <td>{formatStandardPrice(model.pricing, 'output')}</td>
                     <td>{formatModelFact(model.releaseDate)}</td>
-                    <td>{model.verification.checkedAt || MODEL_UNKNOWN.pending}</td>
+                    <td>{model.verification.checkedAt || MODEL_UNKNOWN.pending}{reviewSummary.label ? <small className={styles.fieldReviewSummary}>{reviewSummary.label}</small> : null}</td>
                     <td>
                       <div className={styles.tableActions}>
                         <Link href={`/ai-models/${model.slug}`}>详情</Link>

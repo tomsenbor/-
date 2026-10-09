@@ -1,37 +1,395 @@
 # AI 模型数据审计报告
 
-生成日期：2026-09-23
-最新人工来源复核日期：2026-09-23
+生成日期：2026-10-09
+最新人工来源复核日期：2026-10-09
 
 ## 汇总
 
-- 当前模型：33
-- 排除与归档记录：23
-- 已核实字段：467
-- 官方未公开字段：476
-- 待复核字段：5
-- 价格完整模型：19
-- 官方来源：76
-- 已人工核实官方来源：76
-- 待人工复核官方来源：0
+- 当前模型：34
+- 排除与归档记录：25
+- 已核实字段：645
+- 官方未公开字段：276
+- 待复核字段：94
+- 价格完整模型：28
+- 官方来源：147
+- 历史记录中已有人工核查记录的官方来源：145
+- 最新核查日期记录来源：2026-10-09（105 条）
+- 待人工复核官方来源：2
 - 过期数据：0
+- 超过字段核查周期：287
 - 结构错误：0
 
 ## 厂商与当前模型
 
-- openai: GPT-6 Astra、GPT-6 Sol、GPT-6 Luna、GPT-5.3-Codex、gpt-oss-120b、gpt-oss-20b
-- anthropic: Claude Opus 5、Claude Fable 5、Claude Mythos 5、Claude Sonnet 5、Claude Haiku 4.5
+- openai: GPT-6 Astra、GPT-6.1 Sol、GPT-6 Luna、gpt-oss-120b、gpt-oss-20b
+- anthropic: Claude Opus 5.5、Claude Fable 5.1、Claude Mythos 5.1、Claude Sonnet 5.5、Claude Haiku 5.5
 - google: Gemini 3.8 Flash、Gemini 3.1 Pro Preview、Gemini 3.5 Flash-Lite
-- deepseek: DeepSeek V4.1 Flash
+- deepseek: DeepSeek V4.1 Flash、DeepSeek V4 Pro
 - alibaba-cloud: Qwen3.8 Max、Qwen3.8 Flash、Qwen3.7 Plus
 - meta: Muse Spark 1.3、Llama 4 Scout、Llama 4 Maverick
+- mistral-ai: Mistral Large 4、Mistral Medium 3.5、Mistral Small 4、Mistral Large 3、Ministral 3 14B、Ministral 3 8B、Ministral 3 3B、Codestral 25.08
 - xai: Grok 4.7、Grok Build 0.1
 - zhipu-ai: GLM-5.3、GLM-5.3-Flash
-- mistral-ai: Mistral Medium 3.5、Mistral Small 4、Mistral Large 3、Ministral 3 14B、Ministral 3 8B、Ministral 3 3B、Codestral 25.08
 - moonshot-ai: Kimi K3
 
-## 待复核项
+## 当次来源访问与历史核查
 
-- 无超过建议核查日期的数据。
+- 来源访问日期：2026-10-09
+- HTTP成功：110/147
+- 收到可读正文：110（不是事实自动核实）
+- meta-llama-4-release：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- meta-muse-spark：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- meta-muse-spark-1-3：本次fetch failed；历史人工记录无，不自动撤销事实。
+- meta-muse-spark-1-3-release：本次fetch failed；历史人工记录无，不自动撤销事实。
+- meta-muse-spark-1-1：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- meta-muse-spark-1-1-release：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- xai-grok-4-5：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- xai-models：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- xai-release-notes：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- xai-pricing：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- xai-grok-build：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-model-overview：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-selection-guide：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-medium-3-5：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-large-4：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-codestral-25-08：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-known-limitations：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-pricing：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- moonshot-kimi-k3-current：本次HTTP 404；历史人工记录存在，不自动撤销事实。
+- mistral-small-4：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-large-3：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-ministral-3-14b：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-ministral-3-8b：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-ministral-3-3b：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-changelog：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- xai-grok-4-7：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- openai-gpt-oss-release：本次HTTP 403；历史人工记录存在，不自动撤销事实。
+- xai-grok-4-7-guide：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- xai-collections-search：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- xai-regional-endpoints：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-reasoning：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-small-4-release：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-agent-tools：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-3-release：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-medium-3-5-release：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-codestral-25-08-release：本次fetch failed；历史人工记录存在，不自动撤销事实。
+- mistral-codestral-lifecycle：本次fetch failed；历史人工记录存在，不自动撤销事实。
+
+## 待复核字段与来源
+
+- DeepSeek V4.1 Flash：batchApi
+- Muse Spark 1.3：officialModelId、releaseDate、deprecationDate、shutdownDate、knowledgeCutoff、contextWindow、maxOutputTokens、inputModalities、outputModalities、reasoningModes、reasoningEffortLevels、functionCalling、toolCalling、structuredOutput、webSearch、fileSearch、computerUse、codeExecution、fineTuning、batchApi、promptCaching、apiAvailable、webAvailable、openWeights、localDeployment、license、parameterCount、activeParameterCount、regions、pricing、positioning
+- Mistral Large 4：maxOutputTokens、reasoningModes、localDeployment、license
+- GLM-5.3：contextWindow、maxOutputTokens、batchApi
+- GLM-5.3-Flash：contextWindow、maxOutputTokens、batchApi、openWeights
+- gpt-oss-120b：fileSearch、computerUse、batchApi、promptCaching、apiAvailable
+- gpt-oss-20b：fileSearch、computerUse、batchApi、promptCaching、apiAvailable
+- Gemini 3.1 Pro Preview：computerUse
+- DeepSeek V4 Pro：batchApi、regions
+- Qwen3.7 Plus：reasoningEffortLevels
+- Qwen3.7 Plus价格：东京价格待复核；东京模型卡与统一价格页价差尚未解决，不选取任一数字为确定价。
+- Llama 4 Scout：officialModelId、functionCalling、toolCalling、structuredOutput、apiAvailable、pricing
+- Llama 4 Maverick：officialModelId、functionCalling、toolCalling、structuredOutput、apiAvailable、pricing
+- Grok Build 0.1：maxOutputTokens
+- Mistral Medium 3.5：maxOutputTokens、regions
+- Mistral Small 4：maxOutputTokens、activeParameterCount、regions
+- Mistral Large 3：maxOutputTokens、regions
+- Ministral 3 14B：maxOutputTokens、activeParameterCount、regions
+- Ministral 3 8B：maxOutputTokens、activeParameterCount、regions
+- Ministral 3 3B：maxOutputTokens、activeParameterCount、regions
+- Codestral 25.08：maxOutputTokens、openWeights、license、regions
+- Kimi K3：knowledgeCutoff、maxOutputTokens、outputModalities、pricing
+- 来源meta-muse-spark-1-3：2026-10-09本次读取受限/事件入口跳转首页，未成功读取1.3版本正文；不能用旧登记说明或1.1资料验证1.3字段。目录名称保留但事实待复核。
+- 来源meta-muse-spark-1-3-release：2026-10-09本次读取受限/事件入口跳转首页，未成功读取1.3版本正文；不能用旧登记说明或1.1资料验证1.3字段。目录名称保留但事实待复核。
+
+## 超过建议周期
+
+- gpt-6-astra.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-6-astra.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-6-astra.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-astra.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-astra.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-astra.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-astra.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-sol.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-6-sol.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-6-sol.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-sol.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-sol.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-sol.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-luna.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-6-luna.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-6-luna.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-luna.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-luna.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-luna.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-6-luna.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-opus-5-5.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-opus-5-5.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-opus-5-5.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-opus-5-5.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-opus-5-5.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-fable-5-1.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-fable-5-1.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-fable-5-1.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-fable-5-1.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-fable-5-1.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-mythos-5-1.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-mythos-5-1.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-mythos-5-1.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-mythos-5-1.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-mythos-5-1.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-mythos-5-1.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-sonnet-5-5.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-sonnet-5-5.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-sonnet-5-5.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-sonnet-5-5.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-sonnet-5-5.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-haiku-5-5.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-haiku-5-5.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-haiku-5-5.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-haiku-5-5.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- claude-haiku-5-5.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-8-flash.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gemini-3-8-flash.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gemini-3-8-flash.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-8-flash.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- gemini-3-8-flash.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-8-flash.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-8-flash.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-1-flash.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- deepseek-v4-1-flash.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- deepseek-v4-1-flash.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-1-flash.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-1-flash.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-1-flash.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-1-flash.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-8-max.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- qwen3-8-max.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- qwen3-8-max.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-8-max.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-8-max.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- qwen3-8-max.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-8-max.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-8-flash.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- qwen3-8-flash.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- qwen3-8-flash.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-8-flash.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-8-flash.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- qwen3-8-flash.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-8-flash.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-4.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- mistral-large-4.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- mistral-large-4.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-4.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-4.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-4.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-4.promptCaching: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-4.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-4.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-4-7.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- grok-4-7.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- grok-4-7.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-4-7.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-4-7.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-4-7.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- grok-4-7.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-4-7.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-4-7.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- glm-5-3.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- glm-5-3.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- glm-5-3.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- glm-5-3-flash.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- glm-5-3-flash.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- glm-5-3-flash.regions: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-oss-120b.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-oss-120b.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-oss-120b.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gpt-oss-20b.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-oss-20b.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gpt-oss-20b.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-1-pro-preview.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gemini-3-1-pro-preview.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gemini-3-1-pro-preview.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- gemini-3-1-pro-preview.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-1-pro-preview.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-1-pro-preview.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-5-flash-lite.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gemini-3-5-flash-lite.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- gemini-3-5-flash-lite.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-5-flash-lite.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- gemini-3-5-flash-lite.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-5-flash-lite.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- gemini-3-5-flash-lite.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-pro.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- deepseek-v4-pro.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- deepseek-v4-pro.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-pro.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-pro.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- deepseek-v4-pro.localDeployment: 核查 2026-08-05 超过30天建议周期（verified）
+- deepseek-v4-pro.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- deepseek-v4-pro.parameterCount: 核查 2026-08-05 超过30天建议周期（verified）
+- deepseek-v4-pro.activeParameterCount: 核查 2026-08-05 超过30天建议周期（verified）
+- deepseek-v4-pro.regions: 核查 2026-08-05 超过30天建议周期（needs-review）
+- deepseek-v4-pro.accessMethods: 核查 2026-08-05 超过30天建议周期（verified）
+- qwen3-7-plus.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- qwen3-7-plus.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- qwen3-7-plus.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-7-plus.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-7-plus.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- qwen3-7-plus.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-7-plus.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- qwen3-7-plus.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- llama-4-scout.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- llama-4-scout.maxOutputTokens: 核查 2026-08-05 超过14天建议周期（official-unpublished）
+- llama-4-scout.reasoningModes: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.batchApi: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.promptCaching: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-scout.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- llama-4-maverick.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- llama-4-maverick.maxOutputTokens: 核查 2026-08-05 超过14天建议周期（official-unpublished）
+- llama-4-maverick.reasoningModes: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.batchApi: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.promptCaching: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- llama-4-maverick.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- grok-build-0-1.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- grok-build-0-1.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.openWeights: 核查 2026-08-05 超过30天建议周期（verified）
+- grok-build-0-1.license: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- grok-build-0-1.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-medium-3-5.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- mistral-medium-3-5.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- mistral-medium-3-5.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-medium-3-5.inputModalities: 核查 2026-08-05 超过30天建议周期（verified）
+- mistral-medium-3-5.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-medium-3-5.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-medium-3-5.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-medium-3-5.regions: 核查 2026-08-05 超过30天建议周期（needs-review）
+- mistral-medium-3-5.accessMethods: 核查 2026-08-05 超过30天建议周期（verified）
+- mistral-small-4.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- mistral-small-4.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- mistral-small-4.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-small-4.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-small-4.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-small-4.regions: 核查 2026-08-05 超过30天建议周期（needs-review）
+- mistral-small-4.accessMethods: 核查 2026-08-05 超过30天建议周期（verified）
+- mistral-large-3.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- mistral-large-3.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- mistral-large-3.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-3.reasoningModes: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-3.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-3.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-3.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-3.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- mistral-large-3.regions: 核查 2026-08-05 超过30天建议周期（needs-review）
+- mistral-large-3.accessMethods: 核查 2026-08-05 超过30天建议周期（verified）
+- ministral-3-14b.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- ministral-3-14b.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- ministral-3-14b.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.outputModalities: 核查 2026-08-05 超过30天建议周期（verified）
+- ministral-3-14b.reasoningModes: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-14b.regions: 核查 2026-08-05 超过30天建议周期（needs-review）
+- ministral-3-14b.accessMethods: 核查 2026-08-05 超过30天建议周期（verified）
+- ministral-3-8b.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- ministral-3-8b.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- ministral-3-8b.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.outputModalities: 核查 2026-08-05 超过30天建议周期（verified）
+- ministral-3-8b.reasoningModes: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-8b.regions: 核查 2026-08-05 超过30天建议周期（needs-review）
+- ministral-3-8b.accessMethods: 核查 2026-08-05 超过30天建议周期（verified）
+- ministral-3-3b.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- ministral-3-3b.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- ministral-3-3b.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.outputModalities: 核查 2026-08-05 超过30天建议周期（verified）
+- ministral-3-3b.reasoningModes: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- ministral-3-3b.regions: 核查 2026-08-05 超过30天建议周期（needs-review）
+- ministral-3-3b.accessMethods: 核查 2026-08-05 超过30天建议周期（verified）
+- codestral-25-08.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- codestral-25-08.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- codestral-25-08.knowledgeCutoff: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.inputModalities: 核查 2026-08-05 超过30天建议周期（verified）
+- codestral-25-08.outputModalities: 核查 2026-08-05 超过30天建议周期（verified）
+- codestral-25-08.reasoningModes: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.reasoningEffortLevels: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.webSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.fileSearch: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.computerUse: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.codeExecution: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.fineTuning: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.webAvailable: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.parameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.activeParameterCount: 核查 2026-08-05 超过30天建议周期（official-unpublished）
+- codestral-25-08.regions: 核查 2026-08-05 超过30天建议周期（needs-review）
+- codestral-25-08.accessMethods: 核查 2026-08-05 超过30天建议周期（verified）
+- kimi-k3.deprecationDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- kimi-k3.shutdownDate: 核查 2026-08-05 超过7天建议周期（official-unpublished）
+- kimi-k3.structuredOutput: 核查 2026-08-05 超过30天建议周期（unpublished）
+- kimi-k3.webSearch: 核查 2026-08-05 超过30天建议周期（unpublished）
+- kimi-k3.fileSearch: 核查 2026-08-05 超过30天建议周期（unpublished）
+- kimi-k3.computerUse: 核查 2026-08-05 超过30天建议周期（unpublished）
+- kimi-k3.codeExecution: 核查 2026-08-05 超过30天建议周期（unpublished）
+- kimi-k3.fineTuning: 核查 2026-08-05 超过30天建议周期（unpublished）
+- kimi-k3.batchApi: 核查 2026-08-05 超过30天建议周期（unpublished）
+- kimi-k3.promptCaching: 核查 2026-08-05 超过30天建议周期（unpublished）
+- kimi-k3.regions: 核查 2026-08-05 超过30天建议周期（unpublished）
 
 > 本报告由版本化模型数据生成，不会自动修改人工确认的数据。

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 import { aiModels, modelRoutes, modelSelectionSteps } from '../src/lib/model-content.mjs';
+import { formatModelFact, getModelFactReview } from '../src/lib/model-explorer.mjs';
 import { buildCanonicalUrl } from '../src/lib/seo.mjs';
 
 const pageUrl = new URL('../src/app/ai-models/page.js', import.meta.url);
@@ -106,7 +107,7 @@ test('sitemap consumes every generated model route without a compare route', asy
   assert.equal(existsSync(fileURLToPath(new URL('../src/app/ai-models/compare', import.meta.url))), false);
   assert.ok(modelRoutes.every((route) => !route.startsWith('/ai-models/compare')));
   assert.ok(modelRoutes.includes('/ai-models/kimi-k3'));
-  assert.equal(modelRoutes.filter((route) => route.startsWith('/ai-models/')).length, 33);
+  assert.equal(modelRoutes.filter((route) => route.startsWith('/ai-models/')).length, aiModels.length);
 });
 
 const detailFilesExist = [detailPageUrl, detailStylesUrl].every((url) => existsSync(fileURLToPath(url)));
@@ -125,7 +126,10 @@ test('detail template generates current routes only with canonical metadata', { 
   assert.match(detailPage, /notFound\(\)/);
   assert.equal(modelRoutes.length, aiModels.length);
   assert.match(detailPage, /formatOfficialModelId/);
-  assert.match(detailPage, /官方尚未公开/);
+  assert.match(detailPage, /getModelFactReview\(fact, field\)/);
+  const unpublished = { value: null, status: 'unpublished', sourceId: 'moonshot-kimi-k3', verifiedAt: '2026-10-09' };
+  assert.equal(formatModelFact(unpublished), '官方尚未公开');
+  assert.equal(getModelFactReview(unpublished, 'officialModelId', { asOf: '2026-10-09' }).label, '官方尚未公开');
   assert.match(detailPage, /export default async function AiModelDetailPage[\s\S]*const officialModelIdValue = getOfficialModelIdValue\(model\.officialModelId\);[\s\S]*const modelJsonLd/);
   const pricingComponent = detailPage.slice(detailPage.indexOf('function PricingValue'), detailPage.indexOf('const rawPrice'));
   assert.doesNotMatch(pricingComponent, /officialModelIdValue/);

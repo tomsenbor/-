@@ -41,7 +41,8 @@ const collectionJsonLd = {
 
 export default function AiModelsPage() {
   const stats = getModelStats(aiModels, modelVendors);
-  const dataStats = getModelDataStats(aiModels);
+  const reviewAsOf = new Date().toISOString().slice(0, 10);
+  const dataStats = getModelDataStats(aiModels, undefined, { asOf: reviewAsOf });
 
   return (
     <div className={styles.explorerPage}>
@@ -56,6 +57,7 @@ export default function AiModelsPage() {
         selectionSteps={modelSelectionSteps}
         stats={stats}
         dataStats={dataStats}
+        reviewAsOf={reviewAsOf}
       />
     </div>
   );

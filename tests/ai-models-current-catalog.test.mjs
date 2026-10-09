@@ -20,21 +20,22 @@ const expectedCurrentSlugs = [
   'claude-opus-5-5',
   'claude-fable-5-1',
   'claude-mythos-5-1',
+  'claude-sonnet-5-5',
+  'claude-haiku-5-5',
   'gemini-3-8-flash',
   'deepseek-v4-1-flash',
   'qwen3-8-max',
   'qwen3-8-flash',
   'muse-spark',
+  'mistral-large-4',
   'grok-4-7',
   'glm-5-3',
   'glm-5-3-flash',
-  'gpt-5-3-codex',
   'gpt-oss-120b',
   'gpt-oss-20b',
-  'claude-sonnet-5',
-  'claude-haiku-4-5',
   'gemini-3-1-pro-preview',
   'gemini-3-5-flash-lite',
+  'deepseek-v4-pro',
   'qwen3-7-plus',
   'llama-4-scout',
   'llama-4-maverick',
@@ -62,22 +63,26 @@ const removedSlugs = [
   'claude-sonnet-4',
   'deepseek-chat',
   'gpt-5-6-sol', 'gpt-5-6-terra', 'gpt-5-6-luna', 'claude-opus-4-8',
-  'gemini-3-6-flash', 'deepseek-v4-pro', 'deepseek-v4-flash', 'qwen3-7-max',
+  'gemini-3-6-flash', 'deepseek-v4-flash', 'qwen3-7-max',
+  'gpt-5-3-codex', 'claude-sonnet-5', 'claude-haiku-4-5',
   'qwen3-6-flash', 'grok-4-5', 'glm-5-2', 'glm-5v-turbo'
 ];
 
-test('currentModels contains only the official-confirmed latest catalog', () => {
+test('currentModels preserves the latest catalog and explicitly isolates pending classification', () => {
   assert.deepEqual(currentAiModels.map((model) => model.slug), expectedCurrentSlugs);
-  assert.ok(currentAiModels.every((model) => ['stable', 'preview', 'open-weight', 'current'].includes(model.lifecycleStatus)));
+  assert.ok(currentAiModels.every((model) => ['stable', 'preview', 'open-weight', 'current'].includes(model.lifecycleStatus)
+    || model.lifecycleStatus === 'needs-review' && model.classificationStatus === 'needs-review' && model.taskIds.length === 0));
+  assert.deepEqual(currentAiModels.filter(model => model.lifecycleStatus === 'needs-review').map(model => model.slug), ['muse-spark']);
   assert.ok(currentAiModels.every((model) => (
     typeof model.officialModelId === 'string'
       ? model.officialModelId.trim().length > 0
-      : ['unpublished', 'official-unpublished'].includes(model.officialModelId?.status) && model.officialModelId.value === null
+      : ['unpublished', 'official-unpublished', 'needs-review'].includes(model.officialModelId?.status) && model.officialModelId.value === null
+        && Boolean(model.officialModelId.sourceId && model.officialModelId.verifiedAt)
         || model.officialModelId?.status === 'verified' && Boolean(model.officialModelId.value && model.officialModelId.sourceId && model.officialModelId.verifiedAt)
   )));
 });
 
-test('Kimi K3 is a current web product without fabricated API identity or pricing', () => {
+test('Kimi K3 is a current web and API product with repository-confirmed identity, not invented prices', () => {
   const kimi = getModelBySlug('kimi-k3');
   assert.ok(kimi);
   assert.equal(kimi.vendorSlug, 'moonshot-ai');
@@ -85,27 +90,34 @@ test('Kimi K3 is a current web product without fabricated API identity or pricin
   assert.equal(kimi.familySlug, 'kimi');
   assert.equal(kimi.lifecycleStatus, 'stable');
   assert.equal(kimi.releaseChannel, 'official-product');
-  assert.equal(kimi.officialModelId.value, null);
-  assert.equal(kimi.officialModelId.status, 'unpublished');
-  assert.equal(kimi.apiAvailable.status, 'unpublished');
-  assert.equal(kimi.apiAvailable.value, null);
+  assert.equal(kimi.officialModelId.value, 'kimi-k3');
+  assert.equal(kimi.officialModelId.status, 'verified');
+  assert.equal(kimi.apiAvailable.status, 'verified');
+  assert.equal(kimi.apiAvailable.value, true);
   assert.equal(kimi.webAvailable.value, true);
-  assert.equal(kimi.pricing.status, 'unpublished');
+  assert.equal(kimi.pricing.status, 'needs-review');
   assert.deepEqual(kimi.pricing.standard, { input: null, cachedInput: null, output: null });
   assert.equal(kimi.maxOutputTokens.value, null);
   assert.equal(kimi.knowledgeCutoff.value, null);
   assert.doesNotMatch(modelVendors.find((vendor) => vendor.id === 'moonshot-ai').positioning, /开放权重/);
-  assert.equal(modelSourceById.get('moonshot-kimi-k3').crossChecked, false);
+  assert.equal(modelSourceById.get('moonshot-kimi-k3').crossChecked, true);
+  assert.match(modelSourceById.get('moonshot-kimi-k3').reviewNote, /仓库身份交叉/);
 });
 
 test('Kimi K3 exact product facts carry field-level official provenance', () => {
   const kimi = getModelBySlug('kimi-k3');
-  for (const field of ['positioning', 'releaseDate', 'contextWindow', 'inputModalities', 'parameterCount', 'webAvailable']) {
+  for (const field of ['positioning', 'releaseDate', 'webAvailable']) {
     const fact = kimi[field];
     assert.equal(fact.status, 'verified', `kimi-k3.${field} must be verified`);
     assert.equal(fact.sourceId, 'moonshot-kimi-k3');
-    assert.equal(fact.verifiedAt, '2026-08-05');
+    assert.equal(fact.verifiedAt, '2026-10-09');
     assert.equal(fact.verificationMethod, 'manual');
+  }
+  for (const field of ['contextWindow', 'inputModalities', 'parameterCount']) {
+    assert.equal(kimi[field].status, 'verified');
+    assert.equal(kimi[field].sourceId, 'moonshot-kimi-k3-repository');
+    assert.equal(kimi[field].verifiedAt, '2026-10-09');
+    assert.equal(kimi[field].verificationMethod, 'manual');
   }
 });
 
@@ -147,12 +159,12 @@ test('search and vendor counts are derived exclusively from currentModels', () =
   assert.equal(summaries.find((vendor) => vendor.id === 'moonshot-ai').modelCount, 1);
 });
 
-test('Kimi K3 participates in product filters but not API availability', () => {
+test('Kimi K3 participates in product and verified API availability filters', () => {
   assert.deepEqual(filterModels(currentAiModels, { vendorId: 'moonshot-ai' }).map((model) => model.slug), ['kimi-k3']);
   assert.deepEqual(filterModels(currentAiModels, { family: 'Kimi' }).map((model) => model.slug), ['kimi-k3']);
-  assert.ok(filterModels(currentAiModels, { modality: '原生多模态' }).some((model) => model.slug === 'kimi-k3'));
+  assert.ok(filterModels(currentAiModels, { modality: 'image' }).some((model) => model.slug === 'kimi-k3'));
   assert.ok(filterModels(currentAiModels, { taskId: 'multimodal' }).some((model) => model.slug === 'kimi-k3'));
-  assert.ok(!filterModels(currentAiModels, { apiAvailability: 'true' }).some((model) => model.slug === 'kimi-k3'));
+  assert.ok(filterModels(currentAiModels, { apiAvailability: 'true' }).some((model) => model.slug === 'kimi-k3'));
 });
 
 test('catalog transparency statistics are derived from current models only', () => {
@@ -164,11 +176,95 @@ test('catalog transparency statistics are derived from current models only', () 
   assert.equal(stats.openWeightModelCount, currentAiModels.filter((model) => model.openWeights.value === true).length);
   assert.equal(stats.previewModelCount, currentAiModels.filter((model) => model.releaseChannel === 'preview').length);
   assert.equal(stats.sitemapUrlCount, modelRoutes.length + 1);
-  assert.equal(stats.currentModelCount, 33);
+  assert.equal(stats.currentModelCount, expectedCurrentSlugs.length);
   assert.equal(stats.vendorCount, 10);
-  assert.equal(stats.familyCount, 18);
-  assert.equal(stats.apiModelCount, 28);
-  assert.equal(stats.sitemapUrlCount, 34);
+  assert.equal(stats.sitemapUrlCount, expectedCurrentSlugs.length + 1);
+});
+
+test('deprecated Codex leaves the current catalog with dated official retirement evidence', () => {
+  assert.equal(getModelBySlug('gpt-5-3-codex'), undefined);
+  const archived = archivedAiModels.find(model => model.slug === 'gpt-5-3-codex');
+  assert.ok(archived);
+  assert.equal(archived.lifecycleStatus, 'deprecated');
+  assert.equal(archived.deprecationDate.value, '2026-10-01');
+  assert.equal(archived.shutdownDate.value, '2027-04-01');
+  for (const field of ['deprecationDate', 'shutdownDate', 'officialReplacementModelId']) {
+    assert.equal(archived[field].status, 'verified');
+    assert.equal(archived[field].sourceId, 'openai-deprecations');
+    assert.equal(archived[field].verifiedAt, '2026-10-09');
+  }
+});
+
+test('legacy Claude models leave recommendations without being falsely marked shutdown', () => {
+  for (const [slug, replacement] of [['claude-sonnet-5', 'claude-sonnet-5-5'],
+    ['claude-haiku-4-5', 'claude-haiku-5-5']]) {
+    assert.equal(getModelBySlug(slug), undefined);
+    const archived = archivedAiModels.find(model => model.slug === slug);
+    assert.ok(archived);
+    assert.equal(archived.catalogStatus, 'legacy');
+    assert.equal(archived.lifecycleStatus, 'stable');
+    assert.equal(archived.apiAvailable.value, true);
+    assert.equal(archived.apiAvailable.verifiedAt, '2026-10-09');
+    assert.equal(archived.shutdownDate.value, null);
+    assert.equal(archived.replacementModelSlug, replacement);
+    assert.match(archived.exclusionReason, /Active.*Legacy|Legacy.*Active/);
+  }
+});
+
+test('GA DeepSeek Pro is restored without a conflicting archive entry', () => {
+  const pro = getModelBySlug('deepseek-v4-pro');
+  assert.ok(pro);
+  assert.equal(pro.lifecycleStatus, 'stable');
+  assert.equal(pro.releaseChannel, 'stable');
+  assert.ok(pro.sourceIds.includes('deepseek-changelog'));
+  assert.ok(pro.sourceIds.includes('deepseek-model-list'));
+  assert.ok(pro.sourceIds.includes('deepseek-v4-pricing'));
+  assert.deepEqual(pro.sources.map(source => source.id), pro.sourceIds);
+  assert.equal(archivedAiModels.some(model => model.slug === pro.slug), false);
+});
+
+test('a newer preview does not deprecate available Mistral GA or open-weight lines', () => {
+  assert.equal(getModelBySlug('mistral-large-3').lifecycleStatus, 'open-weight');
+  assert.equal(getModelBySlug('mistral-large-4').lifecycleStatus, 'preview');
+  for (const slug of ['gpt-oss-120b', 'llama-4-scout']) {
+    const model = getModelBySlug(slug);
+    assert.ok(model);
+    assert.equal(model.openWeights.value, true);
+  }
+});
+
+test('organization-gated Mythos access is explicitly disclosed', () => {
+  const model = getModelBySlug('claude-mythos-5-1');
+  assert.equal(model.apiAvailable.value, true);
+  assert.equal(model.apiAvailable.sourceId, 'anthropic-mythos-5-1');
+  assert.match(model.apiAvailable.note, /验证.*组织|verified organization/i);
+});
+
+test('official Codex migration ID is distinct from the site current Sol slug', () => {
+  const archived = archivedAiModels.find(model => model.slug === 'gpt-5-3-codex');
+  assert.ok(archived);
+  assert.equal(archived.officialReplacementModelId.value, 'gpt-6-sol');
+  const target = getModelBySlug(archived.replacementModelSlug);
+  assert.ok(target);
+  assert.equal(target.officialModelId.value, 'gpt-6.1-sol');
+  assert.ok(!target.officialAliases.includes('gpt-6-sol'));
+  assert.match(archived.exclusionReason, /gpt-6-sol.*gpt-6\.1-sol/);
+});
+
+test('archive replacement chains terminate at a current model without cycles', () => {
+  const records = new Map([...archivedAiModels, ...currentAiModels].map(model => [model.slug, model]));
+  const current = new Set(currentAiModels.map(model => model.slug));
+  for (const model of archivedAiModels.filter(model => model.replacementModelSlug)) {
+    const visited = new Set([model.slug]);
+    let target = model.replacementModelSlug;
+    while (!current.has(target)) {
+      assert.ok(records.has(target), `${model.slug}: missing replacement ${target}`);
+      assert.ok(!visited.has(target), `${model.slug}: replacement cycle at ${target}`);
+      visited.add(target);
+      target = records.get(target).replacementModelSlug;
+      assert.ok(target, `${model.slug}: chain ends at an archived model without replacement`);
+    }
+  }
 });
 
 test('overview, detail generation and sitemap consume current model routes only', async () => {

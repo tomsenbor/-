@@ -182,7 +182,7 @@
 .dynamicNote { margin: 12px 0 0; color: rgba(255, 255, 255, 0.5); font-size: 11px; }
 
 .lightCanvas { padding: 30px 24px 120px; background: #f4f7fa; }
-.contentShell { display: grid; width: min(100%, 1280px); margin: 0 auto; gap: 104px; }
+.contentShell { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 1280px); margin: 0 auto; gap: 104px; }
 .section,
 .databaseSkeleton { scroll-margin-top: 110px; }
 .sectionHeader { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
@@ -285,6 +285,7 @@
 .modelFacts div:nth-child(even) { padding-right: 0; padding-left: 8px; }
 .modelFacts dt { color: #98a2b3; font-size: 10px; }
 .modelFacts dd { overflow-wrap: anywhere; margin: 5px 0 0; color: #344054; font-size: 11px; font-weight: 650; line-height: 1.45; }
+.fieldReviewSummary { display: block; margin-top: 4px; color: #667085; font-size: 11px; font-weight: 400; line-height: 1.5; }
 .modelActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; padding-top: 18px; }
 .modelActions a,
 .modelActions button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; border-radius: 11px; font: inherit; font-size: 12px; font-weight: 750; text-decoration: none; }

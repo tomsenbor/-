@@ -55,7 +55,7 @@ function TaskIcon({ name }) {
   return <svg {...iconProps}>{paths[name]}</svg>;
 }
 
-export default function ModelExplorer({ models, catalogModels = models, vendors, tasks, faqs, selectionSteps, stats, dataStats }) {
+export default function ModelExplorer({ models, catalogModels = models, vendors, tasks, faqs, selectionSteps, stats, dataStats, reviewAsOf = dataStats.updatedAt }) {
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState(initialFilters);
   const [sortKey, setSortKey] = useState('recommended');
@@ -281,6 +281,7 @@ export default function ModelExplorer({ models, catalogModels = models, vendors,
               onClearAll={clearAllFilters}
               comparisonSlugs={comparisonSlugs}
               onToggleComparison={toggleComparison}
+              reviewAsOf={reviewAsOf}
             />
           </section>
 
