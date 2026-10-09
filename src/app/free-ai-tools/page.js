@@ -10,7 +10,7 @@ const FREE_TOOL_REVIEW_DATE = TOOL_RATING_UPDATED_AT;
 
 export const metadata = pageMetadata({
   title: '免费AI工具合集',
-  description: '整理适合新手入门的免费 AI 写作、图片、视频、办公和字幕工具。',
+  description: '整理提供免费版本或免费使用入口的 AI 工具，覆盖写作、图片、视频、办公和字幕任务。查看工具介绍、适用人群与官方入口，并核对免费额度、登录要求和套餐限制，帮助新手按实际需求选择入门工具。',
   path: '/free-ai-tools'
 });
 

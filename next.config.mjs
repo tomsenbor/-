@@ -5,13 +5,17 @@ const nextConfig = {
   output: 'standalone',
   trailingSlash: false,
   async redirects() {
-    return archivedAiModels
-      .filter((model) => model.wasPublished && model.replacementModelSlug)
-      .map((model) => ({
-        source: `/ai-models/${model.slug}`,
-        destination: `/ai-models/${model.replacementModelSlug}`,
-        permanent: true
-      }));
+    return [
+      { source: '/favicon.ico', destination: '/icon.svg', permanent: true },
+      { source: '/videos/chatgpt-intro', destination: '/videos/chatgpt-3min-guide', permanent: true },
+      ...archivedAiModels
+        .filter((model) => model.wasPublished && model.replacementModelSlug)
+        .map((model) => ({
+          source: `/ai-models/${model.slug}`,
+          destination: `/ai-models/${model.replacementModelSlug}`,
+          permanent: true
+        }))
+    ];
   },
   async headers() {
     return [{

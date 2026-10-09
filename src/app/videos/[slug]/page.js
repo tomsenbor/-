@@ -1649,11 +1649,7 @@ function getSafeList(value) {
 }
 
 export function generateStaticParams() {
-  const params = videos.map((video) => ({ slug: video.slug }));
-  if (videos.some((video) => video.slug === CHATGPT_VIDEO_SLUG)) {
-    params.push({ slug: 'chatgpt-intro' });
-  }
-  return params;
+  return videos.map((video) => ({ slug: video.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -1665,7 +1661,7 @@ export async function generateMetadata({ params }) {
   return pageMetadata({
     title: videoMetaTitle(content.title),
     description: videoMetaDescription(content.title, content.subtitle),
-    path: `/videos/${slug}`
+    path: `/videos/${video.slug}`
   });
 }
 

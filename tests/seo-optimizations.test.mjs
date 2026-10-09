@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 
 import { categories, comparisons, videos } from '../src/lib/site-data.mjs';
 import { guideCategories, guides } from '../src/lib/guide-content.mjs';
@@ -42,6 +43,16 @@ test('adequate descriptions stay unchanged and about/privacy descriptions are di
   assert.ok(ABOUT_META_DESCRIPTION.length >= 70);
   assert.ok(PRIVACY_META_DESCRIPTION.length >= 70);
   assert.notEqual(ABOUT_META_DESCRIPTION, PRIVACY_META_DESCRIPTION);
+});
+
+test('static resource and contact pages describe their specific content without short generic metadata', () => {
+  for (const slug of ['free-ai-tools', 'templates', 'methodology', 'contact']) {
+    const page = readFileSync(new URL(`../src/app/${slug}/page.js`, import.meta.url), 'utf8');
+    const description = page.match(/description: '([^']+)'/)?.[1];
+    assert.ok(description && description.length >= 70, slug);
+    assert.ok(description.length <= 160, slug);
+    assert.doesNotMatch(description, /最强|保证收录|永久免费/);
+  }
 });
 
 test('Gemini comparison and video metadata titles no longer duplicate each other', () => {

@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export const metadata = pageMetadata({
   title: 'AI工具评测方法',
-  description: '说明 AI效率工具库的信息来源、测试维度、更新频率、评分标准和商业合作原则。',
+  description: '了解 AI效率工具库如何整理和核查工具与模型信息，包括官方来源、功能与使用场景评估、字段级核查日期、更新周期及未知数据标记。说明编辑评价与公开基准的区别、商业合作披露和内容纠错方式，帮助读者判断信息的适用范围。',
   path: '/methodology'
 });
 
@@ -19,7 +19,7 @@ const evaluationDimensions = [
   ['实际工作场景', '通过写作、资料整理、搜索、设计、视频、办公和编程等任务观察实际表现。']
 ];
 
-const METHODOLOGY_UPDATED_AT = '2026-09-23';
+const METHODOLOGY_UPDATED_AT = '2026-10-09';
 
 export default function MethodologyPage() {
   return (

@@ -4,7 +4,7 @@ import { ContactMailForm } from '../../components/ContactMailForm.jsx';
 
 export const metadata = pageMetadata({
   title: '联系与投稿',
-  description: '提交 AI 工具收录、教程选题、视频合作、模板资源和商务合作信息。',
+  description: '通过联系邮箱或邮件表单提交内容纠错、AI 工具收录、数据更新建议、教程选题、视频合作和模板资源。查看各类投稿需要准备的官网链接、功能与价格来源、授权说明及合作背景，了解审核原则和敏感信息保护提醒。',
   path: '/contact'
 });
 

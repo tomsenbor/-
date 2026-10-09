@@ -1,0 +1,6 @@
+@media (max-width: 640px) {
+  .responsiveShowcase :global(.guide-list-featured-grid),
+  .responsiveShowcase :global(.guide-list-group-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

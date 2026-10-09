@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { getCategory } from '../lib/site-data.mjs';
 import { useToast } from './Toast.tsx';
+import styles from './GuideListShowcase.module.css';
 
 const groupDefinitions = [
   {
@@ -47,7 +48,7 @@ const pathCard = {
   title: '新手先学这 4 个 AI 工具',
   description: '先完成通用问答、长文总结、资料理解和资料搜索，再进入图片、视频和办公工具。',
   tags: ['ChatGPT', 'Claude', 'Gemini', 'Perplexity'],
-  href: '#assistant'
+  href: '/guides#assistant'
 };
 
 const categoryAccent = {
@@ -190,7 +191,7 @@ export function GuideListShowcase({ guides }) {
   }
 
   return (
-    <div className="guide-list-showcase">
+    <div className={`guide-list-showcase ${styles.responsiveShowcase}`}>
       <section className="guide-list-featured-grid" aria-label="精选教程">
         {featuredGuides.map((guide, index) => (
           <GuideListCard key={guide.slug} guide={guide} variant="featured" index={index} />

@@ -3,7 +3,7 @@ import { pageMetadata } from '../../lib/seo.mjs';
 
 export const metadata = pageMetadata({
   title: '模板下载',
-  description: 'AI 提示词模板、文章大纲、工具评测表和视频解说脚本模板下载页。',
+  description: '下载小红书文案提示词、公众号文章大纲、AI 工具评测记录表和视频解说脚本模板，提供 Markdown 与 CSV 文件。按任务选择模板、替换主题和读者变量，再结合核对清单检查事实、链接与版权，建立可复用的工作流程。',
   path: '/templates'
 });
 

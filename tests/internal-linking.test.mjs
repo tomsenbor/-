@@ -1,11 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 
 import sitemap from '../src/app/sitemap.js';
 import * as guideContent from '../src/lib/guide-content.mjs';
 import * as siteData from '../src/lib/site-data.mjs';
 
 const { categories, SITE_URL } = siteData;
+
+test('category learning-path links point to the existing assistant section on the guide hub', () => {
+  const source = readFileSync(new URL('../src/components/GuideListShowcase.jsx', import.meta.url), 'utf8');
+  const pathCard = source.slice(source.indexOf('const pathCard'), source.indexOf('const categoryAccent'));
+  assert.match(pathCard, /href: '\/guides#assistant'/);
+  assert.ok(guideContent.getGuidesByCategory('ai-assistant').length > 0);
+});
 
 test('sitemap includes every generated guide detail route', () => {
   const sitemapUrls = new Set(sitemap().map((entry) => entry.url));
